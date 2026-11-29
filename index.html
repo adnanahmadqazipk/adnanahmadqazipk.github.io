@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr Adnan Ahmad Qazi — Aquatic Ecotoxicologist | Indus Basin Research &amp; Open Science</title>
+  <meta name="description" content="Personal academic website of Dr Adnan Ahmad Qazi, PhD — Aquatic ecotoxicologist studying heavy-metal bioaccumulation, microplastics, and oxidative-stress biomarkers across the Indus Basin barrage corridor, Punjab, Pakistan. 18 open-science DOIs on PANGAEA and Zenodo.">
+  <meta name="author" content="Dr Adnan Ahmad Qazi">
+  <link rel="canonical" href="https://adnanahmadqazipk.github.io/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://adnanahmadqazipk.github.io/">
+  <meta property="og:title" content="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicology &amp; Indus Basin Open Science">
+  <meta property="og:description" content="Interactive Indus Basin barrage research map, 18 open-science DOIs (PANGAEA &amp; Zenodo), peer-reviewed publications, IUCN commission service, and collaboration enquiries.">
+
+  <!-- Structured Data (Schema.org Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adnan Ahmad Qazi",
+    "honorificPrefix": "Dr",
+    "jobTitle": "Assistant Professor, Department of Zoology",
+    "url": "https://adnanahmadqazipk.github.io/",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Cholistan University of Veterinary and Animal Sciences (CUVAS), Bahawalpur"
+    },
+    "email": "mailto:qadnanahmad@gmail.com",
+    "knowsAbout": [
+      "Aquatic Ecotoxicology",
+      "Heavy Metal Bioaccumulation",
+      "Freshwater Microplastics",
+      "Oxidative Stress Biomarkers",
+      "Indus Basin Freshwater Food Safety"
+    ],
+    "sameAs": [
+      "https://orcid.org/0000-0002-8446-8342",
+      "https://www.scopus.com/authid/detail.uri?authorId=59158123200",
+      "https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6",
+      "https://github.com/adnanahmadqazipk"
+    ]
+  }
+  </script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Dr Adnan Ahmad Qazi Home">
+        <span class="brand-mark" aria-hidden="true">AQ</span>
+        <span class="brand-text">
+          <span class="brand-name">Dr Adnan Ahmad Qazi</span>
+          <span class="brand-sub">Personal Academic Portfolio</span>
+        </span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#map-section">Indus Basin Map</a></li>
+          <li><a href="#open-science">Open Science (18)</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#governance">Governance &amp; Impact</a></li>
+          <li><a href="#enquiries">Enquiries</a></li>
+          <li>
+            <a href="assets/CV_Dr_Adnan_Ahmad_Qazi_Public.pdf" class="nav-cta" download>Public CV (PDF)</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Executive Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Personal Academic Website · Aquatic Ecotoxicology &amp; Open Science
+          </div>
+          <h1 id="hero-heading">Dr Adnan Ahmad Qazi</h1>
+          <p class="hero-role">
+            Assistant Professor of Zoology &amp; Aquatic Ecotoxicologist (BPS-19) · Cholistan University of Veterinary and Animal Sciences (CUVAS), Bahawalpur, Pakistan
+          </p>
+          <p class="hero-iucn">
+            Member, IUCN CEC, CAC and WCPA (2026–2029)
+          </p>
+          <p class="hero-bio">
+            Aquatic ecotoxicologist investigating heavy-metal bioaccumulation, microplastic contamination, and oxidative-stress biomarkers in freshwater fishes across Punjab's Indus Basin barrage corridor (Head Islam, Head Sulemanki, Head Panjnad, and Taunsa Barrage), and the dietary health risks to local fishing and consumer communities.
+          </p>
+
+          <div class="hero-actions">
+            <a href="assets/CV_Dr_Adnan_Ahmad_Qazi_Public.pdf" class="btn btn-primary" download>
+              Download Public CV (PDF)
+            </a>
+            <a href="https://orcid.org/0000-0002-8446-8342" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              ORCID
+            </a>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=59158123200" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              Scopus
+            </a>
+            <a href="https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://github.com/adnanahmadqazipk" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="#enquiries" class="btn btn-ghost">
+              Collaboration Enquiries
+            </a>
+          </div>
+
+          <div class="hero-ids">
+            <span><strong>ORCID</strong> 0000-0002-8446-8342</span>
+            <span><strong>Scopus</strong> 59158123200</span>
+            <span><strong>Contact</strong> <a href="mailto:qadnanahmad@gmail.com">qadnanahmad@gmail.com</a></span>
+          </div>
+        </div>
+
+        <aside class="snapshot-card" aria-label="Research Record Summary">
+          <div class="snapshot-header">
+            <h2 class="snapshot-title">Research Record</h2>
+            <span class="snapshot-date">Updated Nov 2026</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-value">27</div>
+              <div class="metric-label">Peer-reviewed papers (10 WoS JIF; cum. IF 23.9, 2025 JCR)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">18</div>
+              <div class="metric-label">Open-science DOIs on PANGAEA &amp; Zenodo (CC BY 4.0)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">36</div>
+              <div class="metric-label">Postgraduates supervised (28 graduated; 4 PhD, 32 MPhil)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">3</div>
+              <div class="metric-label">IUCN Commissions (CEC, CAC &amp; WCPA, 2026–2029)</div>
+            </div>
+          </div>
+          <p class="snapshot-footnote">
+            Metrics follow Web of Science, Scopus, and repository DOI records. Complete publication index is maintained on ORCID and Scopus.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Indus Basin Research Map -->
+    <section class="section section-alt" id="map-section" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">01 · Spatial Field Observatory</div>
+          <h2 id="map-heading">Interactive Indus Basin Barrage Research Map</h2>
+          <p>
+            Select any of the four Punjab barrage monitoring nodes—<strong>Head Islam</strong>, <strong>Head Sulemanki</strong>, <strong>Head Panjnad</strong>, or <strong>Taunsa Barrage</strong>—to inspect studied freshwater fish species, sampled environmental and tissue matrices, and direct PANGAEA / Zenodo DOI records.
+          </p>
+        </div>
+
+        <div class="barrage-pills" id="barrage-pills" role="tablist" aria-label="Indus Basin Barrage Sites">
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="head-islam">
+            <span>Head Islam</span><span class="pill-river">· Sutlej River</span>
+          </button>
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="head-sulemanki">
+            <span>Head Sulemanki</span><span class="pill-river">· Sutlej River</span>
+          </button>
+          <button type="button" class="barrage-pill is-active" role="tab" aria-selected="true" data-barrage-id="head-panjnad">
+            <span>Head Panjnad</span><span class="pill-river">· Panjnad River</span>
+          </button>
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="taunsa-barrage">
+            <span>Taunsa Barrage</span><span class="pill-river">· Indus River</span>
+          </button>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame">
+            <div class="map-controls-bar" role="group" aria-label="Map layer switcher">
+              <button type="button" class="map-toggle-btn is-active" data-layer="light">OpenStreetMap</button>
+              <button type="button" class="map-toggle-btn" data-layer="satellite">Satellite</button>
+              <button type="button" class="map-toggle-btn" id="reset-map-btn">Reset View</button>
+            </div>
+            <div id="indus-map" aria-label="Interactive Leaflet map of four Indus Basin barrage research sites in Punjab, Pakistan"></div>
+          </div>
+
+          <aside class="site-dossier" id="site-dossier" aria-live="polite">
+            <div class="dossier-top">
+              <div class="dossier-river">Panjnad Headworks · Five-River Confluence</div>
+              <h3 class="dossier-title">Head Panjnad</h3>
+              <div class="dossier-coords">29°20′47″ N, 71°01′12″ E · Bahawalpur / Muzaffargarh Corridor, South Punjab</div>
+            </div>
+            <p class="dossier-summary">
+              Primary intensive field observatory at the confluence of Punjab's five rivers—hosting multi-season heavy-metal bioaccumulation, ATR-FTIR microplastic polymer profiling, and Q1 peer-reviewed freshwater fish studies.
+            </p>
+            <div class="dossier-block">
+              <h4>Studied Freshwater Fish Species</h4>
+              <div class="chip-row">
+                <span class="species-chip"><em>Labeo rohita</em> <small>Column Herbivore / Carp</small></span>
+                <span class="species-chip"><em>Cirrhinus mrigala</em> <small>Benthic Detritivore</small></span>
+                <span class="species-chip"><em>Wallago attu</em> <small>Apex Piscivore</small></span>
+              </div>
+            </div>
+            <div class="dossier-block">
+              <h4>Sampled Matrices &amp; Endpoints</h4>
+              <div class="chip-row">
+                <span class="matrix-chip">Surface water</span>
+                <span class="matrix-chip">Riverbed sediment</span>
+                <span class="matrix-chip">Dorsal muscle &amp; liver</span>
+                <span class="matrix-chip">Gastrointestinal tract</span>
+                <span class="matrix-chip">ATR-FTIR microplastics</span>
+              </div>
+            </div>
+            <div class="dossier-block">
+              <h4>Linked Repository DOIs (8)</h4>
+              <div class="dossier-dois">
+                <a href="https://doi.org/10.1594/PANGAEA.995293" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.995293</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">Seasonal heavy-metal bioaccumulation in <em>L. rohita</em> &amp; <em>C. mrigala</em>, Head Panjnad bundle (Majeed et al., 2026)</div>
+                </a>
+                <a href="https://doi.org/10.1594/PANGAEA.995243" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.995243</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">Microplastics in <em>W. attu</em> gut, surface water &amp; sediment, Head Panjnad bundle (Bibi &amp; Qazi, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.1594/PANGAEA.995257" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.995257</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">ATR-FTIR polymer characterisation of microplastics, Head Panjnad (Bibi &amp; Qazi, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.1594/PANGAEA.997450" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.997450</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">Surface sediment heavy metals &amp; geoaccumulation indices, four barrages (Sehr &amp; Qazi, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.1594/PANGAEA.997463" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.997463</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">Heavy metals in liver &amp; dorsal muscle of <em>C. mrigala</em> and <em>W. attu</em>, four barrages (Sehr &amp; Qazi, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.1594/PANGAEA.997465" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.1594/PANGAEA.997465</span><span class="repo-tag">PANGAEA</span></div>
+                  <div class="dossier-doi-label">Sediment-to-tissue BAFs &amp; predator:detritivore ratios, four barrages (Sehr &amp; Qazi, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.5281/zenodo.19999968" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.5281/zenodo.19999968</span><span class="repo-tag">Zenodo</span></div>
+                  <div class="dossier-doi-label">Microplastics in water, sediment &amp; <em>Cirrhinus mrigala</em>, Head Panjnad (Qazi &amp; Qadeer, 2026)</div>
+                </a>
+                <a href="https://doi.org/10.3390/fishes10050198" class="dossier-doi-item" target="_blank" rel="noopener noreferrer">
+                  <div class="dossier-doi-head"><span class="dossier-doi-code">10.3390/fishes10050198</span><span class="repo-tag">Fishes (Q1)</span></div>
+                  <div class="dossier-doi-label">Peer-reviewed Q1 paper: Microplastics in freshwater fishes from Panjnad Barrage (Raheel, Qazi et al., 2025)</div>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Open Science Showcase (18 DOIs) & Selected Publications -->
+    <section class="section" id="open-science" aria-labelledby="open-science-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">02 · Open Science Repository Index</div>
+          <h2 id="open-science-heading">Open Science Showcase (18 Verified DOIs)</h2>
+          <p>
+            Openly accessible Indus Basin datasets, reproducible Python analysis code, open educational course manuals, and regulatory policy working papers deposited on PANGAEA and Zenodo.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-tabs" id="doi-filters" role="tablist" aria-label="Filter open science outputs by type">
+            <button type="button" class="filter-btn is-active" data-filter="all">All (18)</button>
+            <button type="button" class="filter-btn" data-filter="dataset">Datasets (13)</button>
+            <button type="button" class="filter-btn" data-filter="code">Python Code (3)</button>
+            <button type="button" class="filter-btn" data-filter="manual">Course Manual (1)</button>
+            <button type="button" class="filter-btn" data-filter="policy">Policy Paper (1)</button>
+          </div>
+          <div class="search-box">
+            <label for="doi-search" class="sr-only">Search open science DOIs</label>
+            <input type="search" id="doi-search" placeholder="Filter by species, barrage, or DOI…">
+          </div>
+        </div>
+
+        <div class="results-meta" id="doi-results-meta">Showing 18 of 18 open-science records</div>
+
+        <div class="doi-grid" id="doi-grid">
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Heavy metals in liver and dorsal muscle of <em>Cirrhinus mrigala</em> and <em>Wallago attu</em>, four Indus Basin barrages</h3>
+              <p class="doi-authors">Sehr &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Islam</span><span class="doi-tag">Head Sulemanki</span><span class="doi-tag"><em>Cirrhinus mrigala</em></span><span class="doi-tag"><em>Wallago attu</em></span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.997463" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.997463 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.997463">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Sediment heavy metals and contamination/geoaccumulation indices, four Indus Basin barrages</h3>
+              <p class="doi-authors">Sehr &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Islam</span><span class="doi-tag">Head Sulemanki</span><span class="doi-tag">Surface Sediment</span><span class="doi-tag">Contamination Indices</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.997450" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.997450 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.997450">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Sediment-to-tissue bioaccumulation factors and predator:detritivore ratios, four barrages</h3>
+              <p class="doi-authors">Sehr &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Islam</span><span class="doi-tag">Head Sulemanki</span><span class="doi-tag">BAF</span><span class="doi-tag">Predator:Detritivore Ratios</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.997465" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.997465 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.997465">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Seasonal heavy-metal bioaccumulation in <em>Labeo rohita</em> and <em>Cirrhinus mrigala</em>, Head Panjnad (bundle)</h3>
+              <p class="doi-authors">Majeed, Latif, Naqvi, Qazi et al. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Labeo rohita</em></span><span class="doi-tag"><em>Cirrhinus mrigala</em></span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995293" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995293 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995293">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Seasonal heavy-metal bioaccumulation, Head Panjnad (dataset)</h3>
+              <p class="doi-authors">Majeed, Latif, Naqvi, Qazi et al. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Labeo rohita</em></span><span class="doi-tag"><em>Cirrhinus mrigala</em></span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995398" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995398 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995398">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Biometric data of <em>Labeo rohita</em> and <em>Cirrhinus mrigala</em>, Head Panjnad</h3>
+              <p class="doi-authors">Majeed, Latif, Naqvi, Qazi et al. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Labeo rohita</em></span><span class="doi-tag"><em>Cirrhinus mrigala</em></span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995396" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995396 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995396">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Microplastics in <em>Wallago attu</em> gut, surface water and sediment, Head Panjnad (bundle)</h3>
+              <p class="doi-authors">Bibi &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Wallago attu</em></span><span class="doi-tag">Microplastics</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995243" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995243 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995243">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Microplastics in the gastrointestinal tracts of <em>Wallago attu</em>, Head Panjnad</h3>
+              <p class="doi-authors">Bibi &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Wallago attu</em></span><span class="doi-tag">GI Tract</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995265" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995265 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995265">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Microplastics in surface water, Head Panjnad</h3>
+              <p class="doi-authors">Bibi &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag">Surface Water</span><span class="doi-tag">Microplastics</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995263" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995263 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995263">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>Microplastics in riverbed sediment, Head Panjnad</h3>
+              <p class="doi-authors">Bibi &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag">Riverbed Sediment</span><span class="doi-tag">Microplastics</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995264" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995264 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995264">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">PANGAEA · CC BY 4.0</span></div>
+              <h3>FTIR polymer characterisation of microplastics, Head Panjnad</h3>
+              <p class="doi-authors">Bibi &amp; Qazi (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag">FTIR</span><span class="doi-tag">Polymer Characterisation</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.1594/PANGAEA.995257" class="doi-link" target="_blank" rel="noopener noreferrer">10.1594/PANGAEA.995257 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.1594/PANGAEA.995257">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">Zenodo · CC BY 4.0</span></div>
+              <h3>Heavy metals, water quality and health risk in <em>Sperata seenghala</em>, Head Islam, Sutlej River</h3>
+              <p class="doi-authors">Qazi &amp; Malik (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Islam</span><span class="doi-tag"><em>Sperata seenghala</em></span><span class="doi-tag">Sutlej River</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.20009805" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20009805 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.20009805">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-dataset">Dataset</span><span class="repo-tag">Zenodo · CC BY 4.0</span></div>
+              <h3>Microplastics in water, sediment and <em>Cirrhinus mrigala</em>, Head Panjnad</h3>
+              <p class="doi-authors">Qazi &amp; Qadeer (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Panjnad</span><span class="doi-tag"><em>Cirrhinus mrigala</em></span><span class="doi-tag">Microplastics</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.19999968" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19999968 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.19999968">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-code">Python Code</span><span class="repo-tag">Zenodo · Open Source</span></div>
+              <h3>Epigenetic Persistence Factor (EPF): supporting information and Python implementation, v1.0.0</h3>
+              <p class="doi-authors">Qazi, A.A. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Computational Modelling</span><span class="doi-tag">Python</span><span class="doi-tag">Ecotoxicology Model</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.23010157" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.23010157 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.23010157">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-code">Python Code</span><span class="repo-tag">Zenodo · Open Source</span></div>
+              <h3>Regression code for cadmium-dominated sediment enrichment and tissue burdens at four Indus Basin barrages, v1.0.0</h3>
+              <p class="doi-authors">Qazi, A.A. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Head Islam</span><span class="doi-tag">Head Sulemanki</span><span class="doi-tag">Python</span><span class="doi-tag">Cadmium</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.23042122" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.23042122 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.23042122">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-code">Python Code</span><span class="repo-tag">Zenodo · Open Source</span></div>
+              <h3>Scripts and derived data for a two-ceiling screen of adsorptive metal recovery, v1.0</h3>
+              <p class="doi-authors">Qazi, A.A. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Water Treatment Modelling</span><span class="doi-tag">Python</span><span class="doi-tag">Adsorption</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.22887981" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.22887981 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.22887981">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-manual">Course Manual</span><span class="repo-tag">Zenodo · CC BY 4.0</span></div>
+              <h3>ZOOL 710 Shrimp Farming: course manual (43 pp.)</h3>
+              <p class="doi-authors">Qazi, A.A. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Open Educational Resource</span><span class="doi-tag">MPhil Zoology</span><span class="doi-tag">Aquaculture</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.24631011" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24631011 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.24631011">Copy DOI</button>
+            </div>
+          </article>
+
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top"><span class="cat-badge cat-policy">Policy Paper</span><span class="repo-tag">Zenodo · CC BY 4.0</span></div>
+              <h3>What would be needed to trace aquafeed lots to fish harvests in Punjab: regulatory provisions, evidentiary gaps, and the minimum surveillance dataset (Version 1.0)</h3>
+              <p class="doi-authors">Qazi, A.A. (2026)</p>
+              <div class="doi-tags"><span class="doi-tag">Punjab Aquafeed Policy</span><span class="doi-tag">Working Paper</span><span class="doi-tag">Food Safety Governance</span></div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="https://doi.org/10.5281/zenodo.24651121" class="doi-link" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24651121 ↗</a>
+              <button type="button" class="copy-btn" data-copy-doi="10.5281/zenodo.24651121">Copy DOI</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Selected Peer-Reviewed Publications -->
+        <div class="pubs-subsection" id="publications">
+          <h3>Selected Peer-Reviewed Publications</h3>
+          <p class="pubs-sublead">
+            Highlights from 27 peer-reviewed publications (2011–2026; 10 Web of Science Core Collection articles with current Journal Impact Factor, cumulative IF 23.9 on the 2025 JCR basis). Full bibliography on <a href="https://orcid.org/0000-0002-8446-8342" target="_blank" rel="noopener noreferrer">ORCID</a> and <a href="https://www.scopus.com/authid/detail.uri?authorId=59158123200" target="_blank" rel="noopener noreferrer">Scopus</a>.
+          </p>
+          <div class="pub-list" id="pub-list">
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge">Sole author · IF 3.1 · Q2</span></div>
+              <h4 class="pub-title">From exposure to effect: oxidative stress biomarkers as chemical–biological indicators of heavy metal toxicity in freshwater fish</h4>
+              <p class="pub-authors">Qazi, A.A.</p>
+              <p class="pub-journal"><em>Journal of Applied Toxicology (Wiley)</em> · <a href="https://doi.org/10.1002/jat.70467" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.1002/jat.70467 ↗</a></p>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2025</span><span class="pub-badge">Co-corresponding · IF 2.9 · Q1</span></div>
+              <h4 class="pub-title">Unveiling the microplastics menace in freshwater fishes: evidence from the Panjnad Barrage, South Punjab, Pakistan</h4>
+              <p class="pub-authors">Raheel, S.M.M.U.D., Qazi, A.A., Latif, M., Naz, H., Waqas, Y. &amp; Lackner, M.</p>
+              <p class="pub-journal"><em>Fishes, 10(5), 198</em> · <a href="https://doi.org/10.3390/fishes10050198" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.3390/fishes10050198 ↗</a></p>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2023</span><span class="pub-badge">Senior author · IF 9.3 · Q1</span></div>
+              <h4 class="pub-title">Incidence of dog bite injuries and its associated factors in Punjab province of Pakistan</h4>
+              <p class="pub-authors">Alfahad, M., Butt, F., Aslam, M.A., Abbas, T. &amp; Qazi, A.A.</p>
+              <p class="pub-journal"><em>Science in One Health, 1, 100007</em> · <a href="https://doi.org/10.1016/j.soh.2023.100007" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.1016/j.soh.2023.100007 ↗</a></p>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2023</span><span class="pub-badge">First author · IF 1.5 · Q2</span></div>
+              <h4 class="pub-title">The level and distribution of selected organochlorine pesticides in water of River Satluj, Pakistan</h4>
+              <p class="pub-authors">Qazi, A.A., Ali, M., Latif, M., Naqvi, S.A.A. et al.</p>
+              <p class="pub-journal"><em>Brazilian Journal of Biology, 83, e246776</em> · <a href="https://doi.org/10.1590/1519-6984.246776" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.1590/1519-6984.246776 ↗</a></p>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2022</span><span class="pub-badge">First author · IF 1.5 · Q2</span></div>
+              <h4 class="pub-title">Presence of selected organochlorine pesticides in sediments and biota of River Satluj, Pakistan: first report</h4>
+              <p class="pub-authors">Qazi, A.A., Ali, M., Jabeen, F., Iqbal, R. et al.</p>
+              <p class="pub-journal"><em>Brazilian Journal of Biology, 83, e243905</em> · <a href="https://doi.org/10.1590/1519-6984.243905" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.1590/1519-6984.243905 ↗</a></p>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge">Accepted (28 Aug 2026; in press)</span></div>
+              <h4 class="pub-title">Human health risk assessment from heavy-metal contamination in common carp (<em>Cyprinus carpio</em>) from Taunsa Barrage, Pakistan</h4>
+              <p class="pub-authors">Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al., Qazi, A.A.</p>
+              <p class="pub-journal"><em>Pakistan Journal of Scientific and Industrial Research, Series B</em></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Governance, Intellectual Property & Media Impact -->
+    <section class="section section-alt" id="governance" aria-labelledby="governance-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">03 · International Commissions, IP &amp; Public Leadership</div>
+          <h2 id="governance-heading">Governance, Intellectual Property &amp; Media Impact</h2>
+          <p>
+            Global commission memberships, personal-capacity intellectual property filing, public-sector planning and development administration, and national science-communication coverage.
+          </p>
+        </div>
+
+        <div class="gov-grid">
+          <article class="gov-card">
+            <span class="gov-tag">International Conservation Service</span>
+            <h3>Member, IUCN CEC, CAC and WCPA (2026–2029)</h3>
+            <p>
+              Admitted as a Member across three Commissions of the International Union for Conservation of Nature for the 2026–2029 quadrennium (voluntary personal technical membership):
+            </p>
+            <ul class="clean-list">
+              <li>
+                <strong>IUCN Commission on Education and Communication (CEC)</strong> — admitted 21 July 2026; science communication and bilingual regional wetland outreach.
+              </li>
+              <li>
+                <strong>IUCN Climate Action Commission (CAC)</strong> — admitted 3 September 2026; climate–freshwater contaminant interactions and food-system resilience.
+              </li>
+              <li>
+                <strong>IUCN World Commission on Protected Areas (WCPA)</strong> — admitted 22 September 2026; freshwater wetland monitoring across Ramsar and barrage corridors.
+              </li>
+            </ul>
+          </article>
+
+          <article class="gov-card">
+            <span class="gov-tag gov-tag-personal">Personal-Capacity Intellectual Property</span>
+            <h3>Provisional Patent Application No. 1108/2026</h3>
+            <p>
+              Filed with the Intellectual Property Organisation of Pakistan (IPO-Pakistan) on <strong>20 November 2026</strong> in a personal capacity:
+            </p>
+            <div class="patent-title-box">
+              “Date-seed carbonaceous feed additive”
+            </div>
+            <p class="patent-note">
+              Title disclosed only. Filed independently in a personal capacity; no formulation parameters or confidential technical specifications are published on this site.
+            </p>
+          </article>
+
+          <article class="gov-card gov-card-wide">
+            <span class="gov-tag">Institutional Leadership · CUVAS Bahawalpur</span>
+            <h3>University Administration &amp; Development Schemes</h3>
+            <p>
+              Additional senior administrative appointments at CUVAS Bahawalpur include <strong>Director, Planning and Development (Nov 2025 – Aug 2026)</strong>, <strong>Additional Registrar (Coordination and Litigation, Aug 2025 – Apr 2026)</strong> — convener or member of 15 fact-finding committees, statutory/litigation coordination, and 45+ formal communications — and <strong>Public Relations Officer / Media Coordinator (Nov 2025 – Mar 2026; Jun – Jul 2026)</strong> (237+ press clippings across 63 newspapers, including <em>Dawn</em>).
+            </p>
+            <p>
+              As Director, Planning and Development, set up the University's first PSDP/PC-I submission pipeline and HEC iPAS registration. Individual schemes prepared as Director P&amp;D are listed below; <strong>amounts are as submitted</strong>:
+            </p>
+
+            <div class="schemes-table-wrap">
+              <table class="schemes-table">
+                <thead>
+                  <tr>
+                    <th>Scheme / Proposal</th>
+                    <th>Funding Stream</th>
+                    <th>Amount (As Submitted)</th>
+                    <th>Role &amp; Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Integrated Livestock Infrastructure Development</td>
+                    <td>Punjab Annual Development Programme (ADP)</td>
+                    <td class="amount-col">PKR 1,248 million</td>
+                    <td>Prepared as Director P&amp;D; amount as submitted</td>
+                  </tr>
+                  <tr>
+                    <td>Central Laboratory Services and Expansion</td>
+                    <td>Punjab Annual Development Programme (ADP)</td>
+                    <td class="amount-col">PKR 400 million</td>
+                    <td>Prepared as Director P&amp;D; amount as submitted</td>
+                  </tr>
+                  <tr>
+                    <td>Research and Academic Programmes (FY 2026–27)</td>
+                    <td>Federal HEC-PSDP PC-I Concept</td>
+                    <td class="amount-col">PKR 1,200 million</td>
+                    <td>Prepared as Director P&amp;D; amount as submitted</td>
+                  </tr>
+                  <tr>
+                    <td>Centre for Veterinary Drug Design and Development</td>
+                    <td>Federal HEC (Revised PC-I)</td>
+                    <td class="amount-col">Revised PC-I</td>
+                    <td>Prepared as Director P&amp;D per HEC technical observations</td>
+                  </tr>
+                  <tr>
+                    <td>Six HEC-PSDP Concept Papers &amp; HEC–JICA Category II Concept Note</td>
+                    <td>HEC-PSDP &amp; HEC–JICA Grant-in-Aid</td>
+                    <td class="amount-col">Concept Submissions</td>
+                    <td>Prepared as Director P&amp;D; accompanied by HEC iPAS registration</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="gov-card">
+            <span class="gov-tag">Media &amp; Science Communication</span>
+            <h3>National Press &amp; Public Outreach</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Dawn (3 March 2026)</strong> — Reported research findings on microplastic contamination in freshwater fishes at Head Panjnad and Taunsa Barrage.
+              </li>
+              <li>
+                <strong>Business Recorder (12 March 2026)</strong> — Editorial discussion highlighting freshwater microplastic pollution and riverine food safety.
+              </li>
+              <li>
+                <strong>The Daily Climax, Bahawalpur (9 November 2026)</strong> — Plain-language science feature, <em>“The Silent Poison in Our Rivers”</em>, translating the 2026 <em>Journal of Applied Toxicology</em> review.
+              </li>
+              <li>
+                <strong>Public Relations &amp; Media Coordination (Nov 2025 – Jul 2026)</strong> — Coordinated institutional press liaison generating 237+ press clippings across 63 newspapers, alongside three Letters of Appreciation from the Punjab Textbook Board and acknowledgement from Oxford University Press.
+              </li>
+            </ul>
+          </article>
+
+          <article class="gov-card">
+            <span class="gov-tag">Editorial Service &amp; Global Linkages</span>
+            <h3>Peer Review &amp; International Collaboration</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>2026 Peer Review (8 Journals, WoS-Tracked)</strong> — <em>Journal of Hazardous Materials</em> (Elsevier), <em>Scientific Reports</em> (Springer Nature), <em>Environmental Science and Pollution Research</em>, <em>Water, Air, &amp; Soil Pollution</em>, <em>Environmental Monitoring and Assessment</em>, <em>ChemistrySelect</em> (Wiley), <em>JAPS</em>, and <em>Pakistan Journal of Zoology</em>.
+              </li>
+              <li>
+                <strong>Editorial &amp; Examining Service</strong> — Editorial/Advisory Board, <em>World Journal of Biology and Biotechnology</em> &amp; <em>IJFAS</em>; Reviewers' Panel, <em>JAPS</em>; External Examiner, IUB; international admissions referee (Universidad de Concepción, Chile; ISTA, Austria).
+              </li>
+              <li>
+                <strong>International Research Linkages</strong> — Research collaborators across FH Technikum Wien (Austria), University of Exeter (UK), Universiti Putra Malaysia (UPM), Universiti Tunku Abdul Rahman (UTAR, Malaysia), Recep Tayyip Erdoğan University (RTEU, Türkiye), and Hubei University (China).
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Advisory and Collaboration Enquiries -->
+    <section class="section" id="enquiries" aria-labelledby="enquiries-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">04 · Academic &amp; Technical Exchange</div>
+          <h2 id="enquiries-heading">Advisory and Collaboration Enquiries</h2>
+          <p>
+            Enquiries from international researchers, universities, conservation networks, and public-interest institutions are welcome across four core areas of expertise.
+          </p>
+        </div>
+
+        <div class="enquiries-grid">
+          <div class="theme-card">
+            <div class="theme-num">01 / SCIENTIFIC MANUSCRIPT &amp; METHODOLOGY</div>
+            <h3>Scientific Manuscript Audit &amp; Editing</h3>
+            <p>
+              Methodological review, contaminant bioaccumulation statistics, oxidative-stress biomarker interpretation, and quality checks for aquatic ecotoxicology and environmental health manuscripts.
+            </p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-num">02 / GRANTS, PSDP &amp; INSTITUTIONAL DESIGN</div>
+            <h3>Grant, PSDP/PC-I &amp; Feasibility Architecture</h3>
+            <p>
+              Collaborative design of multi-country research proposals, analytical QA/QC workpackages, and structured public-sector institutional development frameworks (PSDP / ADP / PC-I).
+            </p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-num">03 / AQUACULTURE &amp; FRESHWATER TOXICOLOGY</div>
+            <h3>Aquaculture &amp; Aquatic Ecotoxicology Advisory</h3>
+            <p>
+              Evidence-based technical exchange on heavy-metal and microplastic monitoring in freshwater fisheries, aquafeed-to-harvest traceability datasets, and wetland habitat surveillance.
+            </p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-num">04 / SCIENCE-POLICY COMMUNICATION</div>
+            <h3>Science-Policy Briefs &amp; Communication</h3>
+            <p>
+              Translating primary environmental toxicology data into concise regulatory briefs, open-access working papers, and plain-language science communication for policymakers and wetland stakeholders.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-banner">
+          <div>
+            <h3>Direct Contact</h3>
+            <p>
+              For research partnerships, journal refereeing, doctoral co-supervision, IUCN working-group exchanges, or advisory enquiries, connect via personal email or LinkedIn.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:qadnanahmad@gmail.com?subject=Academic%20%2F%20Collaboration%20Enquiry%20—%20Dr%20Adnan%20Ahmad%20Qazi" class="btn btn-light">
+              Email qadnanahmad@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">
+              LinkedIn Profile
+            </a>
+            <button type="button" class="btn btn-outline-light" id="copy-email-btn">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <p class="service-rule-note">
+          Note: All external academic, technical, and advisory engagements are considered strictly in accordance with applicable university service rules and institutional governance requirements.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-disclaimer">
+          <strong>Personal Academic Website:</strong> This website is maintained independently by Dr Adnan Ahmad Qazi in a personal academic capacity. Views, open-science materials, and personal-capacity records presented here are his own and do not constitute official statements of Cholistan University of Veterinary and Animal Sciences (CUVAS) or the International Union for Conservation of Nature (IUCN).
+        </p>
+        <div>© 2026 Dr Adnan Ahmad Qazi · Last updated November 2026</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://orcid.org/0000-0002-8446-8342" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=59158123200" target="_blank" rel="noopener noreferrer">Scopus</a>
+        <a href="https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/adnanahmadqazipk" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:qadnanahmad@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

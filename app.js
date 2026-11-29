@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Interactive Logic: Indus Basin Leaflet Map, 18-DOI Showcase, Publications
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const DATA = window.QAZI_DATA;
+  if (!DATA) return;
+
+  const SPECIES_REGEX = /\b(Labeo rohita|Cirrhinus mrigala|Wallago attu|Sperata seenghala|Cyprinus carpio|Catla catla|C\. mrigala|W\. attu|L\. rohita|S\. seenghala)\b/g;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatScientific(str) {
+    return escapeHtml(str).replace(SPECIES_REGEX, "<em>$1</em>");
+  }
+
+  /* ---------- Toast Helper ---------- */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2400);
+  }
+
+  function copyToClipboard(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Copied ${label}: ${text}`),
+        () => fallbackCopy(text, label)
+      );
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(`Copied ${label}: ${text}`);
+    } catch {
+      showToast(`Unable to copy ${label}`);
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- Mobile Menu ---------- */
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const primaryNav = document.getElementById("primary-nav");
+  if (menuBtn && primaryNav) {
+    menuBtn.addEventListener("click", () => {
+      const open = primaryNav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        primaryNav.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- Copy Personal Gmail ---------- */
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", () => {
+      copyToClipboard(DATA.profile.email, "email");
+    });
+  }
+
+  /* ========================================================================
+     SECTION 2: INTERACTIVE INDUS BASIN MAP (LEAFLET.JS)
+     ======================================================================== */
+  const pillsContainer = document.getElementById("barrage-pills");
+  const dossierContainer = document.getElementById("site-dossier");
+  const mapEl = document.getElementById("indus-map");
+
+  let map = null;
+  let activeBarrageId = DATA.barrages[2].id; // Default focus: Head Panjnad
+  const markerMap = new Map();
+
+  function renderBarragePills() {
+    if (!pillsContainer) return;
+    pillsContainer.innerHTML = DATA.barrages
+      .map((b) => {
+        const active = b.id === activeBarrageId ? "is-active" : "";
+        return `
+          <button
+            type="button"
+            class="barrage-pill ${active}"
+            role="tab"
+            aria-selected="${b.id === activeBarrageId}"
+            data-barrage-id="${escapeHtml(b.id)}"
+          >
+            <span>${escapeHtml(b.name)}</span>
+            <span class="pill-river">· ${escapeHtml(b.river)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    pillsContainer.querySelectorAll(".barrage-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectBarrage(btn.dataset.barrageId, true);
+      });
+    });
+  }
+
+  function renderDossier(barrage) {
+    if (!dossierContainer || !barrage) return;
+
+    const speciesHtml = barrage.species
+      .map(
+        (s) =>
+          `<span class="species-chip"><em>${escapeHtml(s.name)}</em> <small>${escapeHtml(s.guild)}</small></span>`
+      )
+      .join("");
+
+    const matricesHtml = barrage.matrices
+      .map((m) => `<span class="matrix-chip">${escapeHtml(m)}</span>`)
+      .join("");
+
+    const doisHtml = barrage.dois
+      .map(
+        (d) => `
+          <a
+            href="https://doi.org/${encodeURIComponent(d.doi).replace(/%2F/g, "/")}"
+            class="dossier-doi-item"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="dossier-doi-head">
+              <span class="dossier-doi-code">${escapeHtml(d.doi)}</span>
+              <span class="repo-tag">${escapeHtml(d.repo)}</span>
+            </div>
+            <div class="dossier-doi-label">${formatScientific(d.label)}</div>
+          </a>
+        `
+      )
+      .join("");
+
+    dossierContainer.innerHTML = `
+      <div class="dossier-top">
+        <div class="dossier-river">${escapeHtml(barrage.subtitle)}</div>
+        <h3 class="dossier-title">${escapeHtml(barrage.name)}</h3>
+        <div class="dossier-coords">${escapeHtml(barrage.dms)} · ${escapeHtml(barrage.region)}</div>
+      </div>
+
+      <p class="dossier-summary">${escapeHtml(barrage.summary)}</p>
+
+      <div class="dossier-block">
+        <h4>Studied Freshwater Fish Species</h4>
+        <div class="chip-row">${speciesHtml}</div>
+      </div>
+
+      <div class="dossier-block">
+        <h4>Sampled Matrices &amp; Endpoints</h4>
+        <div class="chip-row">${matricesHtml}</div>
+      </div>
+
+      <div class="dossier-block">
+        <h4>Linked Repository DOIs (${barrage.dois.length})</h4>
+        <div class="dossier-dois">${doisHtml}</div>
+      </div>
+
+      <div>
+        <button type="button" class="btn btn-secondary" id="filter-showcase-by-site" style="width: 100%; justify-content: center;">
+          Filter Open Science Showcase for ${escapeHtml(barrage.name)}
+        </button>
+      </div>
+    `;
+
+    const filterJumpBtn = document.getElementById("filter-showcase-by-site");
+    if (filterJumpBtn) {
+      filterJumpBtn.addEventListener("click", () => {
+        const searchInput = document.getElementById("doi-search");
+        setCategoryFilter("all");
+        if (searchInput) {
+          searchInput.value = barrage.name;
+          renderOpenScience();
+        }
+        const section = document.getElementById("open-science");
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    }
+  }
+
+  function buildPopupHtml(barrage) {
+    const speciesLine = barrage.species.map((s) => `<em>${escapeHtml(s.name)}</em>`).join(", ");
+    const matrixLine = barrage.matrices.slice(0, 4).map(escapeHtml).join(" · ");
+    const doiLinks = barrage.dois
+      .slice(0, 4)
+      .map(
+        (d) =>
+          `<li><a href="https://doi.org/${encodeURIComponent(d.doi).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.repo)}: ${escapeHtml(d.doi)} ↗</a></li>`
+      )
+      .join("");
+    const extraCount = barrage.dois.length > 4 ? `<li style="font-size:0.72rem;color:#647680;">+ ${barrage.dois.length - 4} more in side panel</li>` : "";
+
+    return `
+      <div class="popup-box">
+        <h4>${escapeHtml(barrage.name)}</h4>
+        <div class="popup-sub">${escapeHtml(barrage.subtitle)}</div>
+        <div class="popup-species"><strong>Species:</strong> ${speciesLine}</div>
+        <div class="popup-species"><strong>Matrices:</strong> ${matrixLine}</div>
+        <ul class="popup-doi-list">${doiLinks}${extraCount}</ul>
+      </div>
+    `;
+  }
+
+  function createMarkerIcon(selected) {
+    return L.divIcon({
+      className: "qazi-marker-wrapper",
+      html: `<div class="qazi-marker ${selected ? "is-selected" : ""}"></div>`,
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      popupAnchor: [0, -12]
+    });
+  }
+
+  function selectBarrage(barrageId, shouldFly) {
+    const barrage = DATA.barrages.find((b) => b.id === barrageId);
+    if (!barrage) return;
+
+    activeBarrageId = barrage.id;
+    renderBarragePills();
+    renderDossier(barrage);
+
+    if (!map) {
+      renderOfflineFallbackMap();
+    } else {
+      DATA.barrages.forEach((b) => {
+        const m = markerMap.get(b.id);
+        if (m) {
+          m.setIcon(createMarkerIcon(b.id === activeBarrageId));
+          m.setZIndexOffset(b.id === activeBarrageId ? 500 : 100);
+        }
+      });
+
+      const activeMarker = markerMap.get(barrage.id);
+      if (shouldFly) {
+        map.flyTo(barrage.coords, 9, { duration: 0.75 });
+      }
+      if (activeMarker) {
+        activeMarker.openPopup();
+      }
+    }
+  }
+
+  function renderOfflineFallbackMap() {
+    if (!mapEl) return;
+    // Projected schematic coordinates for Punjab Indus-Sutlej corridor when offline/CDN unreachable
+    const pts = {
+      "taunsa-barrage": { x: 165, y: 120 },
+      "head-sulemanki": { x: 525, y: 145 },
+      "head-islam": { x: 370, y: 265 },
+      "head-panjnad": { x: 185, y: 365 }
+    };
+
+    const nodesHtml = DATA.barrages
+      .map((b) => {
+        const p = pts[b.id];
+        const isSel = b.id === activeBarrageId;
+        return `
+          <g class="svg-pin" data-barrage-id="${escapeHtml(b.id)}" style="cursor:pointer;">
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="18" fill="rgba(159,106,42,0.22)" />` : ""}
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7}" fill="${isSel ? "#9f6a2a" : "#0e5a64"}" stroke="#ffffff" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y - 14}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f1e26">${escapeHtml(b.name)}</text>
+            <text x="${p.x}" y="${p.y + 22}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#526570">${escapeHtml(b.dms)}</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    mapEl.innerHTML = `
+      <svg viewBox="0 0 680 480" width="100%" height="100%" style="display:block;min-height:520px;background:linear-gradient(180deg,#edf3f4 0%,#e5ecee 100%);" role="img" aria-label="Indus Basin Barrage Corridor Schematic Map">
+        <defs>
+          <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+            <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#d7e2e5" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="680" height="480" fill="url(#grid)" />
+        <text x="24" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#415560" letter-spacing="1">INDUS–SUTLEJ–PANJNAD CORRIDOR · PUNJAB, PAKISTAN (OFFLINE SCHEMATIC VIEW)</text>
+        <!-- Indus River schematic -->
+        <path d="M 180 40 Q 170 85 165 120 Q 158 240 185 365 Q 170 420 140 460" fill="none" stroke="#6aa5b0" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+        <!-- Sutlej River schematic -->
+        <path d="M 620 95 Q 570 120 525 145 Q 450 205 370 265 Q 280 325 185 365" fill="none" stroke="#0e5a64" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Corridor dashed link -->
+        <path d="M 525 145 L 370 265 L 185 365 L 165 120" fill="none" stroke="#9f6a2a" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <text x="112" y="245" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12" fill="#415560">Indus River</text>
+        <text x="435" y="195" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12" fill="#0e5a64">Sutlej River</text>
+        ${nodesHtml}
+        <text x="24" y="458" font-family="Inter, sans-serif" font-size="10.5" fill="#647680">Live OpenStreetMap &amp; Satellite tiles load automatically when online via Leaflet.js.</text>
+      </svg>
+    `;
+
+    mapEl.querySelectorAll(".svg-pin").forEach((pin) => {
+      pin.addEventListener("click", () => {
+        activeBarrageId = pin.dataset.barrageId;
+        renderBarragePills();
+        renderDossier(DATA.barrages.find((b) => b.id === activeBarrageId));
+        renderOfflineFallbackMap();
+      });
+    });
+  }
+
+  function initMap() {
+    if (!mapEl || typeof L === "undefined") {
+      renderBarragePills();
+      renderDossier(DATA.barrages.find((b) => b.id === activeBarrageId));
+      renderOfflineFallbackMap();
+      return;
+    }
+
+    map = L.map("indus-map", {
+      scrollWheelZoom: false,
+      zoomControl: true
+    });
+
+    const osmLayer = L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+      }
+    );
+
+    const satLayer = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution: "Tiles &copy; Esri — World Imagery",
+        maxZoom: 18
+      }
+    );
+
+    osmLayer.addTo(map);
+
+    // Subtle Sutlej-to-Panjnad & Indus-to-Panjnad study corridor lines
+    const sutlejCorridor = [
+      [30.3775, 73.86667], // Head Sulemanki
+      [29.82639, 72.54917], // Head Islam
+      [29.34646, 71.01986]  // Head Panjnad
+    ];
+    const indusCorridor = [
+      [30.5128, 70.8492],   // Taunsa Barrage
+      [29.34646, 71.01986]  // Head Panjnad
+    ];
+
+    L.polyline(sutlejCorridor, {
+      color: "#0e5a64",
+      weight: 2.2,
+      opacity: 0.55,
+      dashArray: "6 6"
+    }).addTo(map);
+
+    L.polyline(indusCorridor, {
+      color: "#9f6a2a",
+      weight: 2.2,
+      opacity: 0.55,
+      dashArray: "6 6"
+    }).addTo(map);
+
+    const bounds = L.latLngBounds();
+
+    DATA.barrages.forEach((barrage) => {
+      bounds.extend(barrage.coords);
+      const marker = L.marker(barrage.coords, {
+        icon: createMarkerIcon(barrage.id === activeBarrageId),
+        title: barrage.name
+      }).addTo(map);
+
+      marker.bindTooltip(barrage.name, {
+        direction: "top",
+        offset: [0, -12],
+        permanent: true
+      });
+
+      marker.bindPopup(buildPopupHtml(barrage), { maxWidth: 300 });
+      marker.on("click", () => selectBarrage(barrage.id, false));
+      markerMap.set(barrage.id, marker);
+    });
+
+    map.fitBounds(bounds.pad(0.28));
+
+    // Layer switcher & reset view
+    document.querySelectorAll(".map-toggle-btn[data-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.layer;
+        document.querySelectorAll(".map-toggle-btn[data-layer]").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        if (target === "satellite") {
+          map.removeLayer(osmLayer);
+          satLayer.addTo(map);
+        } else {
+          map.removeLayer(satLayer);
+          osmLayer.addTo(map);
+        }
+      });
+    });
+
+    const resetBtn = document.getElementById("reset-map-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        map.fitBounds(bounds.pad(0.28));
+      });
+    }
+
+    renderBarragePills();
+    renderDossier(DATA.barrages.find((b) => b.id === activeBarrageId));
+  }
+
+  /* ========================================================================
+     SECTION 3: OPEN SCIENCE SHOWCASE (18 DOIs)
+     ======================================================================== */
+  const doiGrid = document.getElementById("doi-grid");
+  const doiMeta = document.getElementById("doi-results-meta");
+  const doiSearch = document.getElementById("doi-search");
+  const filterBtns = document.querySelectorAll("#doi-filters .filter-btn");
+
+  let activeCategory = "all";
+
+  function setCategoryFilter(cat) {
+    activeCategory = cat;
+    filterBtns.forEach((btn) => {
+      const isMatch = btn.dataset.filter === cat;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+  }
+
+  function renderOpenScience() {
+    if (!doiGrid) return;
+    const query = (doiSearch ? doiSearch.value : "").trim().toLowerCase();
+
+    const filtered = DATA.openScience.filter((item) => {
+      const catMatch = activeCategory === "all" || item.category === activeCategory;
+      if (!catMatch) return false;
+      if (!query) return true;
+      const haystack = [
+        item.title,
+        item.authors,
+        item.repo,
+        item.doi,
+        item.categoryLabel,
+        ...(item.sites || []),
+        ...(item.tags || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+
+    if (doiMeta) {
+      doiMeta.textContent = `Showing ${filtered.length} of ${DATA.openScience.length} open-science records`;
+    }
+
+    if (filtered.length === 0) {
+      doiGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 32px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; color: var(--ink-muted);">
+          No open-science records match "${escapeHtml(query)}". <button type="button" class="btn btn-ghost" id="clear-doi-search" style="margin-left: 8px; padding: 5px 10px;">Reset Filter</button>
+        </div>
+      `;
+      const clearBtn = document.getElementById("clear-doi-search");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (doiSearch) doiSearch.value = "";
+          setCategoryFilter("all");
+          renderOpenScience();
+        });
+      }
+      return;
+    }
+
+    doiGrid.innerHTML = filtered
+      .map((item) => {
+        const badgeClass = `cat-${item.category}`;
+        const doiUrl = `https://doi.org/${encodeURIComponent(item.doi).replace(/%2F/g, "/")}`;
+        const tagsHtml = [...(item.sites || []).slice(0, 2), ...(item.tags || []).slice(0, 2)]
+          .map((t) => `<span class="doi-tag">${formatScientific(t)}</span>`)
+          .join("");
+
+        return `
+          <article class="doi-card">
+            <div>
+              <div class="doi-card-top">
+                <span class="cat-badge ${badgeClass}">${escapeHtml(item.categoryLabel)}</span>
+                <span class="repo-tag">${escapeHtml(item.repo)} · ${escapeHtml(item.license)}</span>
+              </div>
+              <h3>${formatScientific(item.title)}</h3>
+              <p class="doi-authors">${escapeHtml(item.authors)}</p>
+              <div class="doi-tags">${tagsHtml}</div>
+            </div>
+            <div class="doi-card-footer">
+              <a href="${doiUrl}" class="doi-link" target="_blank" rel="noopener noreferrer" title="Resolve DOI">
+                ${escapeHtml(item.doi)} ↗
+              </a>
+              <button type="button" class="copy-btn" data-copy-doi="${escapeHtml(item.doi)}">
+                Copy DOI
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    doiGrid.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyToClipboard(`https://doi.org/${btn.dataset.copyDoi}`, "DOI");
+      });
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setCategoryFilter(btn.dataset.filter);
+      renderOpenScience();
+    });
+  });
+
+  if (doiSearch) {
+    doiSearch.addEventListener("input", renderOpenScience);
+  }
+
+  /* ---------- Selected Publications ---------- */
+  function renderPublications() {
+    const pubList = document.getElementById("pub-list");
+    if (!pubList) return;
+    pubList.innerHTML = DATA.selectedPublications
+      .map((p) => {
+        const doiMarkup = p.doi
+          ? ` · <a href="https://doi.org/${encodeURIComponent(p.doi).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:${escapeHtml(p.doi)} ↗</a>`
+          : "";
+        return `
+          <article class="pub-item">
+            <div class="pub-meta-row">
+              <span class="pub-year">${escapeHtml(p.year)}</span>
+              <span class="pub-badge">${escapeHtml(p.badge)}</span>
+            </div>
+            <h4 class="pub-title">${formatScientific(p.title)}</h4>
+            <p class="pub-authors">${escapeHtml(p.authors)}</p>
+            <p class="pub-journal"><em>${escapeHtml(p.journal)}</em>${doiMarkup}</p>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* ---------- Boot ---------- */
+  initMap();
+  renderOpenScience();
+  renderPublications();
+})();
