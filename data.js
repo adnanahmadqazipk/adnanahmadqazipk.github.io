@@ -481,5 +481,152 @@ window.QAZI_DATA = {
       badge: "Accepted (28 Aug 2026; in press)",
       doi: null
     }
+  ],
+
+  pressGallery: [
+    {
+      id: "press-dawn-2026-03-03",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Dawn",
+      date: "3 Mar 2026",
+      title: "“Hazardous level of microplastics” found in fish specimens",
+      caption: "National press coverage of Indus Basin freshwater fish microplastics findings across Panjnad and Taunsa barrages.",
+      image: "assets/press/dawn-2026-03-03.jpg",
+      pdf: null,
+      badge: "National Daily"
+    },
+    {
+      id: "press-br-2026-03-12",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Business Recorder (Editorial)",
+      date: "12 Mar 2026",
+      title: "Microplastics menace in rivers",
+      caption: "Lead editorial citing Dr Qazi's CUVAS research on microplastic contamination in freshwater fish from Panjnad and Taunsa barrages.",
+      image: "assets/press/business-recorder-2026-03-12.jpg",
+      pdf: "assets/press/business-recorder-2026-03-12.pdf",
+      badge: "Editorial · PDF"
+    },
+    {
+      id: "press-climax-2026-11-09",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Daily The Climax, Bahawalpur",
+      date: "9 Nov 2026",
+      title: "The Silent Poison in Our Rivers",
+      caption: "Plain-language feature translating the 2026 Journal of Applied Toxicology review on oxidative-stress biomarkers and heavy-metal toxicity.",
+      image: "assets/press/climax-silent-poison-2026-11-09.jpg",
+      pdf: null,
+      badge: "Science Feature"
+    },
+    {
+      id: "press-climax-2026-09-19",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Daily The Climax, Bahawalpur",
+      date: "19 Sep 2026",
+      title: "CUVAS Places Three New Indus Basin Datasets on PANGAEA",
+      caption: "Coverage of the four-barrage Indus Basin heavy-metal sediment, tissue, and bioaccumulation datasets published on PANGAEA.",
+      image: "assets/press/climax-pangaea-2026-09-19.jpg",
+      pdf: null,
+      badge: "Open Data"
+    },
+    {
+      id: "press-climax-2026-08-28",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Daily The Climax, Bahawalpur",
+      date: "28 Aug 2026",
+      title: "International Research Visibility & Open Science Milestone",
+      caption: "Report on DOI-registered open datasets deposited on PANGAEA and Zenodo from Indus Basin postgraduate research.",
+      image: "assets/press/climax-open-science-2026-08-28.jpg",
+      pdf: null,
+      badge: "Open Science"
+    },
+    {
+      id: "press-climax-2026-03-05",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Daily The Climax, Bahawalpur",
+      date: "5 Mar 2026",
+      title: "The Invisible Threat in Your Dinner",
+      caption: "Public-interest science article on microplastic contamination across Punjab's freshwater fish supply.",
+      image: "assets/press/climax-microplastics-2026-03-05.jpg",
+      pdf: null,
+      badge: "Public Health"
+    },
+    {
+      id: "press-climax-2026-02-14",
+      category: "english",
+      categoryLabel: "National & English Press",
+      outlet: "Daily The Climax, Bahawalpur",
+      date: "14 Feb 2026",
+      title: "Silent Crisis in Our Rivers",
+      caption: "Regional English daily feature examining freshwater river pollution and ecological monitoring in South Punjab.",
+      image: "assets/press/climax-silent-crisis-2026-02-14.jpg",
+      pdf: null,
+      badge: "Archive Feature"
+    },
+    {
+      id: "press-blue-economy-2026-03-09",
+      category: "urdu",
+      categoryLabel: "Urdu Science Outreach",
+      outlet: "4 Urdu Dailies (BBC News, Naya Mahaz, Khabarnama, Wafa)",
+      date: "9 Mar 2026",
+      title: "Urdu Science Outreach — Blue Economy & Rivers",
+      caption: "Published across four Urdu dailies connecting Indus Basin river health to Pakistan's sustainable blue economy.",
+      image: "assets/press/blue-economy-urdu-2026-03-09.jpg",
+      pdf: null,
+      badge: "4 Urdu Dailies"
+    },
+    {
+      id: "press-patent-card-1108",
+      category: "patent",
+      categoryLabel: "Patent Coverage & Credentials",
+      outlet: "IPO-Pakistan Filing Announcement",
+      date: "20 Nov 2026",
+      title: "Provisional Patent Application No. 1108/2026",
+      caption: "Patent Pending — Provisional Filing, Personal Capacity. Public title: Date-seed carbonaceous feed additive.",
+      image: "assets/images/patent-card-1108-2026.jpg",
+      pdf: null,
+      badge: "Patent Pending · Personal Capacity"
+    },
+    {
+      id: "press-kainat-2026-11-27",
+      category: "patent",
+      categoryLabel: "Patent Coverage & Credentials",
+      outlet: "Daily Kainat, Bahawalpur (Urdu)",
+      date: "27 Nov 2026",
+      title: "Provisional Patent Filing 1108/2026 Coverage",
+      caption: "Urdu daily report noting independent personal-capacity provisional filing 1108/2026 with IPO-Pakistan (Patent Pending).",
+      image: "assets/press/kainat-patent-2026-11-27.jpg",
+      pdf: null,
+      badge: "Urdu Press · Patent Pending"
+    },
+    {
+      id: "press-sultan-2026-11-27",
+      category: "patent",
+      categoryLabel: "Patent Coverage & Credentials",
+      outlet: "Daily Sultan, Multan (Urdu)",
+      date: "27 Nov 2026",
+      title: "Provisional Patent Filing 1108/2026 Coverage",
+      caption: "Regional Urdu press coverage of personal-capacity provisional patent application 1108/2026 (Patent Pending).",
+      image: "assets/press/sultan-patent-2026-11-27.jpg",
+      pdf: null,
+      badge: "Urdu Press · Patent Pending"
+    },
+    {
+      id: "press-cabi-scidev-2026-11-19",
+      category: "patent",
+      categoryLabel: "Patent Coverage & Credentials",
+      outlet: "CABI / SciDev.Net (SCRIPT)",
+      date: "19 Nov 2026",
+      title: "Science Communication for Researchers Certificate",
+      caption: "Certificate of Participation: How to make research findings interesting to the media, policymakers and public (18 Nov 2026).",
+      image: "assets/images/cabi-scidev-cert.png",
+      pdf: null,
+      badge: "Verified Credential"
+    }
   ]
 };

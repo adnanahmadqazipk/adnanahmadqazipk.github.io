@@ -568,8 +568,158 @@
       .join("");
   }
 
+  /* ========================================================================
+     SECTION 3B: CURATED PRESS & BILINGUAL OUTREACH GALLERY + LIGHTBOX
+     ======================================================================== */
+  const pressGrid = document.getElementById("press-grid");
+  const pressCount = document.getElementById("press-count");
+  const pressFilterBtns = document.querySelectorAll("#press-filters .filter-btn");
+  const lightbox = document.getElementById("press-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxMeta = document.getElementById("lightbox-meta");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxPdf = document.getElementById("lightbox-pdf-link");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  let activePressCategory = "all";
+
+  function openLightbox(item) {
+    if (!lightbox || !lightboxImg || !item) return;
+    lightboxMeta.textContent = `${item.outlet} · ${item.date}`;
+    lightboxTitle.textContent = item.title;
+    lightboxCaption.textContent = item.caption;
+    lightboxImg.src = item.image;
+    lightboxImg.alt = `${item.outlet} (${item.date}) — ${item.title}`;
+
+    if (item.pdf && lightboxPdf) {
+      lightboxPdf.href = item.pdf;
+      lightboxPdf.style.display = "inline-block";
+    } else if (lightboxPdf) {
+      lightboxPdf.style.display = "none";
+    }
+
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lightboxImg) lightboxImg.src = "";
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && lightbox.classList.contains("is-open")) {
+      closeLightbox();
+    }
+  });
+
+  function renderPressGallery() {
+    if (!pressGrid || !Array.isArray(DATA.pressGallery)) return;
+
+    const items = DATA.pressGallery.filter(
+      (item) => activePressCategory === "all" || item.category === activePressCategory
+    );
+
+    if (pressCount) {
+      pressCount.textContent = `Showing ${items.length} of ${DATA.pressGallery.length} items`;
+    }
+
+    pressGrid.innerHTML = items
+      .map((item) => {
+        const pdfLink = item.pdf
+          ? `<a href="${escapeHtml(item.pdf)}" class="press-pdf-link" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>`
+          : "";
+        return `
+          <article class="press-card" data-press-id="${escapeHtml(item.id)}">
+            <button type="button" class="press-thumb-btn" data-open-lightbox="${escapeHtml(item.id)}" aria-label="View full clipping: ${escapeHtml(item.title)}">
+              <img
+                src="${escapeHtml(item.image)}"
+                alt="${escapeHtml(item.outlet)} (${escapeHtml(item.date)}) — ${escapeHtml(item.title)}"
+                class="press-thumb"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="press-zoom-pill">Inspect ↗</span>
+            </button>
+            <div class="press-body">
+              <div class="press-meta-row">
+                <span class="press-outlet">${escapeHtml(item.outlet)}</span>
+                <span class="press-date">${escapeHtml(item.date)}</span>
+              </div>
+              <h4>${escapeHtml(item.title)}</h4>
+              <p class="press-caption">${escapeHtml(item.caption)}</p>
+              <div class="press-actions">
+                <span class="press-badge">${escapeHtml(item.badge)}</span>
+                ${pdfLink}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Graceful fallback if an optional asset image has not been uploaded yet (no broken image icon)
+    pressGrid.querySelectorAll(".press-thumb").forEach((img) => {
+      img.addEventListener("error", () => {
+        const btn = img.closest(".press-thumb-btn");
+        const card = img.closest(".press-card");
+        const item = DATA.pressGallery.find((x) => x.id === card?.dataset.pressId);
+        if (!btn || !item) return;
+        btn.disabled = !item.pdf;
+        btn.style.cursor = item.pdf ? "pointer" : "default";
+        btn.innerHTML = `
+          <div class="press-thumb-fallback">
+            <span class="fb-outlet">${escapeHtml(item.outlet)}</span>
+            <span class="fb-headline">${escapeHtml(item.title)}</span>
+            <span class="fb-date">${escapeHtml(item.date)} · ${item.pdf ? "Full PDF Available Below" : "Archival Press Record"}</span>
+          </div>
+        `;
+      });
+    });
+
+    pressGrid.querySelectorAll("[data-open-lightbox]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = DATA.pressGallery.find((x) => x.id === btn.dataset.openLightbox);
+        if (!item) return;
+        const imgStillPresent = btn.querySelector("img.press-thumb");
+        if (imgStillPresent) {
+          openLightbox(item);
+        } else if (item.pdf) {
+          window.open(item.pdf, "_blank", "noopener,noreferrer");
+        }
+      });
+    });
+  }
+
+  pressFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activePressCategory = btn.dataset.pressFilter;
+      pressFilterBtns.forEach((b) => {
+        const match = b === btn;
+        b.classList.toggle("is-active", match);
+        b.setAttribute("aria-selected", String(match));
+      });
+      renderPressGallery();
+    });
+  });
+
   /* ---------- Boot ---------- */
   initMap();
   renderOpenScience();
   renderPublications();
+  renderPressGallery();
 })();
