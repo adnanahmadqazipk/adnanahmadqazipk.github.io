@@ -594,9 +594,12 @@
 
     if (item.pdf && lightboxPdf) {
       lightboxPdf.href = item.pdf;
+      lightboxPdf.textContent = item.pdfLabel || "Open Full Editorial PDF ↗";
       lightboxPdf.style.display = "inline-block";
     } else if (lightboxPdf) {
-      lightboxPdf.style.display = "none";
+      lightboxPdf.href = item.image;
+      lightboxPdf.textContent = "Open Full-Resolution Image in New Tab ↗";
+      lightboxPdf.style.display = "inline-block";
     }
 
     lightbox.classList.add("is-open");
@@ -717,9 +720,144 @@
     });
   });
 
+  /* Featured Minute Mirror Op-Ed Lightbox Binding */
+  const mmThumbBtn = document.getElementById("open-minute-mirror-thumb");
+  const mmActionBtn = document.getElementById("open-minute-mirror-btn");
+  const minuteMirrorItem = {
+    outlet: "Minute Mirror (Lahore | Karachi | Islamabad)",
+    date: "Tuesday, 1 December 2026 (Vol. 6, Serial 1953)",
+    title: "Pakistan's environmental data doesn't need more journals",
+    caption: "By Dr Adnan Ahmad Qazi — National Op-Ed · Science Policy (written in a personal capacity).",
+    image: "assets/press/minute-mirror-op-ed-2026-12-01.jpg",
+    pdf: "assets/press/minute-mirror-op-ed-2026-12-01.jpg",
+    pdfLabel: "Open Full-Resolution Clipping in New Tab ↗"
+  };
+
+  if (mmThumbBtn) {
+    mmThumbBtn.addEventListener("click", () => openLightbox(minuteMirrorItem));
+  }
+  if (mmActionBtn) {
+    mmActionBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLightbox(minuteMirrorItem);
+    });
+  }
+
+  /* Press & Innovation Carousel Controller (.pc) */
+  function initPressCarousel() {
+    document.querySelectorAll(".pc").forEach((root) => {
+      const track = root.querySelector(".pc-track");
+      const slides = Array.from(root.querySelectorAll(".pc-slide"));
+      const dotsBox = root.querySelector(".pc-dots");
+      const cur = root.querySelector(".pc-cur");
+      const tot = root.querySelector(".pc-tot");
+      const play = root.querySelector(".pc-play");
+      const prevBtn = root.querySelector(".pc-prev");
+      const nextBtn = root.querySelector(".pc-next");
+      if (!track || slides.length === 0) return;
+
+      let i = 0;
+      const n = slides.length;
+      let timer = null;
+      let paused = false;
+      const DELAY = 6000;
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (tot) tot.textContent = String(n);
+      if (dotsBox) dotsBox.innerHTML = "";
+
+      const dots = slides.map((_, k) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "pc-dot";
+        d.setAttribute("aria-label", `Go to slide ${k + 1}`);
+        d.addEventListener("click", () => {
+          go(k);
+          restart();
+        });
+        if (dotsBox) dotsBox.appendChild(d);
+        return d;
+      });
+
+      function go(k) {
+        i = (k + n) % n;
+        track.style.transform = `translateX(${-100 * i}%)`;
+        slides.forEach((s, j) => {
+          s.setAttribute("aria-hidden", String(j !== i));
+          s.querySelectorAll("a, button").forEach((el) => {
+            el.tabIndex = j === i ? 0 : -1;
+          });
+        });
+        dots.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
+        if (cur) cur.textContent = String(i + 1);
+      }
+
+      function start() {
+        if (!paused && !reduce) {
+          stop();
+          timer = setInterval(() => go(i + 1), DELAY);
+        }
+      }
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function restart() {
+        stop();
+        start();
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => { go(i - 1); restart(); });
+      if (nextBtn) nextBtn.addEventListener("click", () => { go(i + 1); restart(); });
+
+      root.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { go(i - 1); restart(); }
+        if (e.key === "ArrowRight") { go(i + 1); restart(); }
+      });
+
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+      root.addEventListener("focusin", stop);
+      root.addEventListener("focusout", start);
+
+      if (play) {
+        play.addEventListener("click", () => {
+          paused = !paused;
+          play.textContent = paused ? "Play" : "Pause";
+          play.setAttribute("aria-label", paused ? "Start automatic slide rotation" : "Pause automatic slide rotation");
+          if (paused) stop();
+          else start();
+        });
+        if (reduce) {
+          paused = true;
+          play.textContent = "Play";
+        }
+      }
+
+      let x0 = null;
+      track.addEventListener("touchstart", (e) => {
+        x0 = e.touches[0].clientX;
+        stop();
+      }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+        start();
+      });
+
+      go(0);
+      start();
+    });
+  }
+
   /* ---------- Boot ---------- */
   initMap();
   renderOpenScience();
   renderPublications();
   renderPressGallery();
+  initPressCarousel();
 })();
