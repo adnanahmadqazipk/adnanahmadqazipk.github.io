@@ -156,9 +156,9 @@ window.QAZI_DATA = {
           label: "Sediment-to-tissue BAFs & predator:detritivore ratios, four barrages (Sehr & Qazi, 2026)"
         },
         {
-          doi: "10.5281/zenodo.19999968",
+          doi: "10.5281/zenodo.19999967",
           repo: "Zenodo",
-          label: "Microplastics in water, sediment & Cirrhinus mrigala, Head Panjnad (Qazi & Qadeer, 2026)"
+          label: "Summary statistics of microplastics in water, sediment & Cirrhinus mrigala, Head Panjnad (Qazi & Qadeer, 2026)"
         },
         {
           doi: "10.3390/fishes10050198",
@@ -362,10 +362,10 @@ window.QAZI_DATA = {
       id: "ds-13",
       category: "dataset",
       categoryLabel: "Dataset",
-      title: "Microplastics in water, sediment and Cirrhinus mrigala, Head Panjnad",
+      title: "Summary statistics of microplastics in water, sediment and Cirrhinus mrigala, Head Panjnad",
       authors: "Qazi & Qadeer (2026)",
       repo: "Zenodo",
-      doi: "10.5281/zenodo.19999968",
+      doi: "10.5281/zenodo.19999967",
       license: "CC BY 4.0",
       sites: ["Head Panjnad"],
       tags: ["Cirrhinus mrigala", "Microplastics", "Water & Sediment"]
