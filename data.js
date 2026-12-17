@@ -17,7 +17,7 @@ window.QAZI_DATA = {
     githubUrl: "https://github.com/adnanahmadqazipk",
     cvPdfPath: "assets/CV_Dr_Adnan_Ahmad_Qazi_Public.pdf",
     iucnPlainText: "Member, IUCN CEC, CAC and WCPA (2026–2029)",
-    updated: "November 2026"
+    updated: "December 2026"
   },
 
   barrages: [
@@ -115,7 +115,8 @@ window.QAZI_DATA = {
       species: [
         { name: "Labeo rohita", guild: "Column Herbivore / Carp" },
         { name: "Cirrhinus mrigala", guild: "Benthic Detritivore" },
-        { name: "Wallago attu", guild: "Apex Piscivore" }
+        { name: "Wallago attu", guild: "Apex Piscivore" },
+        { name: "Catla catla", guild: "Surface Planktivore / Major Carp" }
       ],
       matrices: [
         "Surface water",
@@ -475,6 +476,14 @@ window.QAZI_DATA = {
     },
     {
       year: "2026",
+      title: "Heavy metal burden in edible tissues of Catla catla and implications for food safety: a case study from Head Panjnad, Punjab",
+      authors: "Qazi, A.A. (corresponding), Altaf, M.U., Wadood, F., Munawar, S.H., Sahar, Z., Waqas, Y., Farooq, Z., Awais, M. et al.",
+      journal: "Pakistan Journal of Scientific and Industrial Research, Series B: Biological Sciences (PCSIR, Karachi)",
+      badge: "Corresponding author · Accepted 16 Dec 2026 (PJSIR-11380-BA-4386; expected 2027–2028)",
+      doi: null
+    },
+    {
+      year: "2026",
       title: "Human health risk assessment from heavy-metal contamination in common carp (Cyprinus carpio) from Taunsa Barrage, Pakistan",
       authors: "Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al., Qazi, A.A.",
       journal: "Pakistan Journal of Scientific and Industrial Research, Series B",
@@ -484,6 +493,42 @@ window.QAZI_DATA = {
   ],
 
   pressGallery: [
+    {
+      id: "press-sutlej-book-2026-12-17",
+      category: "urdu",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
+      outlet: "The Daily Sutlej, Bahawalpur (Urdu)",
+      date: "17 Dec 2026",
+      title: "Book Publication Feature: Apne Hi Wirse Ke Kirayadar Published (112 pp.)",
+      caption: "Press report in The Daily Sutlej (Vol. 57, No. 286; Bahawalpur, Bahawalnagar & Lodhran) announcing Dr Adnan Ahmad Qazi's Urdu non-fiction book on cultural heritage and human values in the age of AI (personal capacity).",
+      image: "assets/press/sutlej-book-launch-2026-12-17.jpg",
+      pdf: null,
+      badge: "Urdu Book · Press Feature"
+    },
+    {
+      id: "press-kainat-book-2026-12-16",
+      category: "urdu",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
+      outlet: "Daily Kainat, Bahawalpur (Urdu)",
+      date: "16 Dec 2026",
+      title: "Book Review: Apne Hi Wirse Ke Kirayadar — Algorithm ke Ahd mein Insani Waqar aur Tehzeebi Hafizay ka Noha",
+      caption: "Critical book review in Daily Kainat (Vol. 81, No. 271) examining Dr Qazi's 112-page Urdu book on tradition, cultural memory, and artificial intelligence (personal capacity).",
+      image: "assets/press/kainat-book-review-2026-12-16.jpg",
+      pdf: null,
+      badge: "Urdu Book · Critical Review"
+    },
+    {
+      id: "press-pjsir-catla-2026-12-16",
+      category: "patent",
+      categoryLabel: "Announcements, IP & Credentials",
+      outlet: "Pakistan Journal of Scientific & Industrial Research (Series B)",
+      date: "16 Dec 2026",
+      title: "Paper Accepted: Heavy Metal Burden in Edible Tissues of Catla catla — Head Panjnad, Punjab",
+      caption: "Corresponding-author manuscript (PJSIR-11380-BA-4386) accepted by PJSIR Series B: Biological Sciences (PCSIR, Karachi); expected issue 2027–2028.",
+      image: "assets/images/pjsir-catla-accepted-2026-12-16.jpg",
+      pdf: null,
+      badge: "Paper Accepted · PJSIR"
+    },
     {
       id: "press-dawn-2026-03-03",
       category: "english",
@@ -571,7 +616,7 @@ window.QAZI_DATA = {
     {
       id: "press-urdu-col-part3-2026-12-03",
       category: "urdu",
-      categoryLabel: "Urdu Science & Cultural Outreach",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
       outlet: "5 Urdu Dailies (Sultan ABC, Awami Awaz, Sada-e-Millat, Ailaan-e-Jang, Nawabzada)",
       date: "3 Dec 2026",
       title: "Part 3: Bandook se Algorithm Tak — Jab Dosti Balance Sheet par Tulnay Lagay",
@@ -584,7 +629,7 @@ window.QAZI_DATA = {
     {
       id: "press-urdu-col-part2-2026-11-25",
       category: "urdu",
-      categoryLabel: "Urdu Science & Cultural Outreach",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
       outlet: "3 Urdu Dailies (Daily Qayadat, Sada-e-Millat, Awami Awaz)",
       date: "25 Nov 2026",
       title: "Part 2: Khokhli Hansi ka Daur aur Zameer ke Chhay Chokidar",
@@ -597,7 +642,7 @@ window.QAZI_DATA = {
     {
       id: "press-urdu-col-part1-2026-11-23",
       category: "urdu",
-      categoryLabel: "Urdu Science & Cultural Outreach",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
       outlet: "3 Urdu Dailies (Awami Awaz, Sada-e-Millat, Daily Rehbar)",
       date: "23–24 Nov 2026",
       title: "Part 1: Paakeezah aur Silicon Valley — Wajood ke Do Mutazaad Falsafay",
@@ -610,7 +655,7 @@ window.QAZI_DATA = {
     {
       id: "press-blue-economy-2026-03-09",
       category: "urdu",
-      categoryLabel: "Urdu Science & Cultural Outreach",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
       outlet: "4 Urdu Dailies (BBC News, Naya Mahaz, Khabarnama, Wafa)",
       date: "9 Mar 2026",
       title: "Urdu Science Outreach — Blue Economy & Rivers",
@@ -622,7 +667,7 @@ window.QAZI_DATA = {
     {
       id: "press-patent-card-1108",
       category: "patent",
-      categoryLabel: "Patent Coverage & Credentials",
+      categoryLabel: "Announcements, IP & Credentials",
       outlet: "IPO-Pakistan Filing Announcement",
       date: "20 Nov 2026",
       title: "Provisional Patent Application No. 1108/2026",
@@ -634,7 +679,7 @@ window.QAZI_DATA = {
     {
       id: "press-kainat-2026-11-27",
       category: "patent",
-      categoryLabel: "Patent Coverage & Credentials",
+      categoryLabel: "Announcements, IP & Credentials",
       outlet: "Daily Kainat, Bahawalpur (Urdu)",
       date: "27 Nov 2026",
       title: "Provisional Patent Filing 1108/2026 Coverage",
@@ -646,7 +691,7 @@ window.QAZI_DATA = {
     {
       id: "press-sultan-2026-11-27",
       category: "patent",
-      categoryLabel: "Patent Coverage & Credentials",
+      categoryLabel: "Announcements, IP & Credentials",
       outlet: "Daily Sultan, Multan (Urdu)",
       date: "27 Nov 2026",
       title: "Provisional Patent Filing 1108/2026 Coverage",
@@ -658,7 +703,7 @@ window.QAZI_DATA = {
     {
       id: "press-cabi-scidev-2026-11-19",
       category: "patent",
-      categoryLabel: "Patent Coverage & Credentials",
+      categoryLabel: "Announcements, IP & Credentials",
       outlet: "CABI / SciDev.Net (SCRIPT)",
       date: "19 Nov 2026",
       title: "Science Communication for Researchers Certificate",
