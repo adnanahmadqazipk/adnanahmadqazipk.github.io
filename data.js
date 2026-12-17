@@ -492,6 +492,70 @@ window.QAZI_DATA = {
     }
   ],
 
+  latestNews: [
+    {
+      id: "news-sutlej-book-2026-12-17",
+      date: "17 Dec 2026",
+      outlet: "The Daily Sutlej · Bahawalpur",
+      tag: "Urdu Press",
+      title: "Book Launch Feature: Apne Hi Wirse Ke Kirayadar (112 pp.)",
+      excerpt: "Regional daily coverage (Vol. 57, No. 286) highlighting Dr Qazi's personal-capacity Urdu non-fiction book on cultural heritage and human dignity in the age of AI.",
+      actionLabel: "Inspect Clipping ↗",
+      pressId: "press-sutlej-book-2026-12-17"
+    },
+    {
+      id: "news-humsub-2026-12-16",
+      date: "16 Dec 2026",
+      outlet: "HumSub Online · Urdu Essay",
+      tag: "Published",
+      title: "From Lake Valencia to the Sutlej River: When Humans Alter the Course of Water",
+      urduTitle: "جھیل ویلنشیا سے دریائے ستلج تک: جب انسان پانی کا راستہ بدلتا ہے",
+      excerpt: "Connects Alexander von Humboldt's 1800 Lake Valencia observations to Bahawalpur's dry Sutlej River after the Sutlej Valley Project and Indus Waters Treaty.",
+      actionLabel: "Read on HumSub ↗",
+      url: "https://humsub.com.pk/n/64483/2026/12/16/dr-adnan-ahmad-qazi/"
+    },
+    {
+      id: "news-pjsir-catla-2026-12-16",
+      date: "16 Dec 2026",
+      outlet: "PJSIR Series B · PCSIR Karachi",
+      tag: "Paper Accepted",
+      title: "Catla catla Heavy-Metal Food-Safety Study Accepted (Head Panjnad)",
+      excerpt: "Corresponding-author manuscript (PJSIR-11380-BA-4386) on heavy metal burden in edible tissues accepted for publication (expected issue 2027–2028).",
+      actionLabel: "View Acceptance Notice ↗",
+      pressId: "press-pjsir-catla-2026-12-16"
+    },
+    {
+      id: "news-kainat-book-2026-12-16",
+      date: "16 Dec 2026",
+      outlet: "Daily Kainat · Bahawalpur",
+      tag: "Book Review",
+      title: "Critical Review of Apne Hi Wirse Ke Kirayadar (Vol. 81, No. 271)",
+      excerpt: "In-depth literary review examining cultural memory, moral agency, and human dignity in the age of algorithms (personal capacity).",
+      actionLabel: "Inspect Review Clipping ↗",
+      pressId: "press-kainat-book-2026-12-16"
+    },
+    {
+      id: "news-minute-mirror-2026-12-01",
+      date: "1 Dec 2026",
+      outlet: "Minute Mirror · National Op-Ed",
+      tag: "Science Policy",
+      title: "Pakistan's environmental data doesn't need more journals",
+      excerpt: "National op-ed proposing three practical regulatory-review mechanisms downstream of public-sector environmental research (personal capacity).",
+      actionLabel: "Read Featured Op-Ed ↓",
+      href: "#featured-minute-mirror"
+    },
+    {
+      id: "news-patent-1108-2026",
+      date: "20–26 Nov 2026",
+      outlet: "IPO-Pakistan & Daily The Climax",
+      tag: "Patent Pending",
+      title: "Provisional Patent 1108/2026: Date-Seed Carbonaceous Feed Additive",
+      excerpt: "Personal-capacity provisional patent filing for reducing dietary Pb, Cd, and As bioaccessibility in farmed fish, featured in regional English & Urdu press.",
+      actionLabel: "View Innovation Slides ↓",
+      href: "#press-date-seed"
+    }
+  ],
+
   pressGallery: [
     {
       id: "press-sutlej-book-2026-12-17",
@@ -504,6 +568,21 @@ window.QAZI_DATA = {
       image: "assets/press/sutlej-book-launch-2026-12-17.jpg",
       pdf: null,
       badge: "Urdu Book · Press Feature"
+    },
+    {
+      id: "press-humsub-2026-12-16",
+      category: "urdu",
+      categoryLabel: "Urdu Science, Book & Cultural Outreach",
+      outlet: "HumSub Online (Urdu)",
+      date: "16 Dec 2026",
+      title: "From Lake Valencia to the Sutlej River: When Humans Alter the Course of Water",
+      urduTitle: "جھیل ویلنشیا سے دریائے ستلج تک: جب انسان پانی کا راستہ بدلتا ہے",
+      caption: "Urdu environmental-history essay on HumSub pairing a translation and synthesis of Alexander von Humboldt's 1800 Lake Valencia observations with Bahawalpur's dry Sutlej River after the Sutlej Valley Project and 1960 Indus Waters Treaty (personal capacity).",
+      image: null,
+      pdf: null,
+      url: "https://humsub.com.pk/n/64483/2026/12/16/dr-adnan-ahmad-qazi/",
+      urlLabel: "Read on HumSub ↗",
+      badge: "HumSub · Online Essay"
     },
     {
       id: "press-kainat-book-2026-12-16",

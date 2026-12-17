@@ -644,10 +644,18 @@
     pressGrid.innerHTML = items
       .map((item) => {
         const pdfLink = item.pdf
-          ? `<a href="${escapeHtml(item.pdf)}" class="press-pdf-link" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>`
+          ? `<a href="${escapeHtml(item.pdf)}" class="press-pdf-link" target="_blank" rel="noopener noreferrer">${escapeHtml(item.pdfLabel || "Open PDF ↗")}</a>`
           : "";
-        return `
-          <article class="press-card" data-press-id="${escapeHtml(item.id)}">
+        const extLink = item.url
+          ? `<a href="${escapeHtml(item.url)}" class="press-pdf-link" target="_blank" rel="noopener noreferrer">${escapeHtml(item.urlLabel || "Read Online ↗")}</a>`
+          : "";
+        const urduSubtitle = item.urduTitle
+          ? `<p class="press-urdu-subtitle" dir="rtl" lang="ur">${escapeHtml(item.urduTitle)}</p>`
+          : "";
+
+        let mediaHtml = "";
+        if (item.image) {
+          mediaHtml = `
             <button type="button" class="press-thumb-btn" data-open-lightbox="${escapeHtml(item.id)}" aria-label="View full clipping: ${escapeHtml(item.title)}">
               <img
                 src="${escapeHtml(item.image)}"
@@ -658,16 +666,34 @@
               >
               <span class="press-zoom-pill">Inspect ↗</span>
             </button>
+          `;
+        } else if (item.url) {
+          mediaHtml = `
+            <a class="press-thumb-btn press-thumb-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read online article: ${escapeHtml(item.title)}">
+              <div class="press-thumb-editorial">
+                <span class="ed-kicker">${escapeHtml(item.outlet)} · ${escapeHtml(item.date)}</span>
+                ${item.urduTitle ? `<span class="ed-urdu" dir="rtl" lang="ur">${escapeHtml(item.urduTitle)}</span>` : ""}
+                <span class="ed-sub">${escapeHtml(item.title)}</span>
+              </div>
+              <span class="press-zoom-pill">${escapeHtml(item.urlLabel || "Read Online ↗")}</span>
+            </a>
+          `;
+        }
+
+        return `
+          <article class="press-card" data-press-id="${escapeHtml(item.id)}">
+            ${mediaHtml}
             <div class="press-body">
               <div class="press-meta-row">
                 <span class="press-outlet">${escapeHtml(item.outlet)}</span>
                 <span class="press-date">${escapeHtml(item.date)}</span>
               </div>
               <h4>${escapeHtml(item.title)}</h4>
+              ${urduSubtitle}
               <p class="press-caption">${escapeHtml(item.caption)}</p>
               <div class="press-actions">
                 <span class="press-badge">${escapeHtml(item.badge)}</span>
-                ${pdfLink}
+                ${extLink}${pdfLink}
               </div>
             </div>
           </article>
@@ -854,10 +880,154 @@
     });
   }
 
+  /* Top-Right Hero Latest News & Press Controller */
+  function initLatestNewsBox() {
+    const box = document.getElementById("latest-news-box");
+    const stage = document.getElementById("news-stage");
+    const counter = document.getElementById("news-counter");
+    const dotsBox = document.getElementById("news-dots");
+    const prevBtn = document.getElementById("news-prev");
+    const nextBtn = document.getElementById("news-next");
+    const pauseBtn = document.getElementById("news-pause");
+    const items = Array.isArray(DATA.latestNews) ? DATA.latestNews : [];
+
+    if (!box || !stage || items.length === 0) return;
+
+    let idx = 0;
+    let timer = null;
+    let paused = false;
+    const DELAY = 5500;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (dotsBox) dotsBox.innerHTML = "";
+    const dots = items.map((item, k) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "news-dot";
+      d.setAttribute("aria-label", `Show news item ${k + 1}: ${item.title}`);
+      d.addEventListener("click", () => {
+        render(k);
+        restart();
+      });
+      if (dotsBox) dotsBox.appendChild(d);
+      return d;
+    });
+
+    function openItemAction(item) {
+      if (item.pressId && Array.isArray(DATA.pressGallery)) {
+        const pressItem = DATA.pressGallery.find((p) => p.id === item.pressId);
+        if (pressItem && pressItem.image) {
+          openLightbox(pressItem);
+          return;
+        }
+      }
+      if (item.url) {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (item.href) {
+        const target = document.querySelector(item.href);
+        if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+
+    function render(k) {
+      idx = (k + items.length) % items.length;
+      const item = items[idx];
+      if (counter) counter.textContent = `${idx + 1} / ${items.length}`;
+      dots.forEach((d, j) => d.setAttribute("aria-current", String(j === idx)));
+
+      let headlineMarkup = "";
+      let actionMarkup = "";
+      if (item.url) {
+        headlineMarkup = `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`;
+        actionMarkup = `<a href="${escapeHtml(item.url)}" class="news-item-action" target="_blank" rel="noopener noreferrer">${escapeHtml(item.actionLabel || "Read Online ↗")}</a>`;
+      } else if (item.href) {
+        headlineMarkup = `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>`;
+        actionMarkup = `<a href="${escapeHtml(item.href)}" class="news-item-action">${escapeHtml(item.actionLabel || "View Section ↓")}</a>`;
+      } else {
+        headlineMarkup = `<button type="button" data-news-trigger="true">${escapeHtml(item.title)}</button>`;
+        actionMarkup = `<button type="button" class="news-item-action" data-news-trigger="true">${escapeHtml(item.actionLabel || "Inspect Clipping ↗")}</button>`;
+      }
+
+      const urduMarkup = item.urduTitle
+        ? `<div class="news-urdu" dir="rtl" lang="ur">${escapeHtml(item.urduTitle)}</div>`
+        : "";
+
+      stage.innerHTML = `
+        <div class="news-meta-row">
+          <span class="news-date-pill">${escapeHtml(item.date)}</span>
+          <span class="news-outlet-label">${escapeHtml(item.outlet)}</span>
+          <span class="news-tag-pill">${escapeHtml(item.tag)}</span>
+        </div>
+        <h3 class="news-headline">${headlineMarkup}</h3>
+        ${urduMarkup}
+        <p class="news-excerpt">${escapeHtml(item.excerpt)}</p>
+        <div class="news-item-footer">${actionMarkup}</div>
+      `;
+
+      // Restart subtle fade animation
+      stage.style.animation = "none";
+      void stage.offsetWidth;
+      stage.style.animation = "";
+
+      stage.querySelectorAll("[data-news-trigger]").forEach((btn) => {
+        btn.addEventListener("click", () => openItemAction(item));
+      });
+    }
+
+    function start() {
+      if (!paused && !reduce) {
+        stop();
+        timer = setInterval(() => render(idx + 1), DELAY);
+      }
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function restart() {
+      stop();
+      start();
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => { render(idx - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { render(idx + 1); restart(); });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Play" : "Pause";
+        pauseBtn.setAttribute("aria-label", paused ? "Resume automatic news rotation" : "Pause automatic news rotation");
+        if (paused) stop();
+        else start();
+      });
+      if (reduce) {
+        paused = true;
+        pauseBtn.textContent = "Play";
+      }
+    }
+
+    box.addEventListener("mouseenter", stop);
+    box.addEventListener("mouseleave", start);
+    box.addEventListener("focusin", stop);
+    box.addEventListener("focusout", start);
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { render(idx - 1); restart(); }
+      if (e.key === "ArrowRight") { render(idx + 1); restart(); }
+    });
+
+    render(0);
+    start();
+  }
+
   /* ---------- Boot ---------- */
   initMap();
   renderOpenScience();
   renderPublications();
   renderPressGallery();
   initPressCarousel();
+  initLatestNewsBox();
 })();

@@ -53,7 +53,7 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 
   <!-- Leaflet.js CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -155,33 +155,71 @@
           </div>
         </div>
 
-        <aside class="snapshot-card" aria-label="Research Record Summary">
-          <div class="snapshot-header">
-            <h2 class="snapshot-title">Research Record</h2>
-            <span class="snapshot-date">Updated Dec 2026</span>
-          </div>
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-value">27</div>
-              <div class="metric-label">Peer-reviewed papers (10 WoS JIF; cum. IF 23.9, 2025 JCR)</div>
+        <div class="hero-right-stack">
+          <aside class="news-box" id="latest-news-box" aria-label="Latest News and Press Updates">
+            <div class="news-box-header">
+              <div class="news-box-heading">
+                <span class="news-live-dot" aria-hidden="true"></span>
+                <h2 class="news-box-title">Latest News &amp; Press</h2>
+              </div>
+              <div class="news-controls">
+                <span class="news-counter" id="news-counter" aria-live="polite">1 / 6</span>
+                <button type="button" class="news-ctrl-btn" id="news-prev" aria-label="Previous news item">&#8249;</button>
+                <button type="button" class="news-ctrl-btn" id="news-next" aria-label="Next news item">&#8250;</button>
+                <button type="button" class="news-ctrl-btn news-pause-btn" id="news-pause" aria-label="Pause automatic news rotation">Pause</button>
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value">18</div>
-              <div class="metric-label">Open-science DOIs on PANGAEA &amp; Zenodo (CC BY 4.0)</div>
+
+            <div class="news-stage" id="news-stage" aria-live="polite">
+              <div class="news-meta-row">
+                <span class="news-date-pill">17 Dec 2026</span>
+                <span class="news-outlet-label">The Daily Sutlej · Bahawalpur</span>
+                <span class="news-tag-pill">Urdu Press</span>
+              </div>
+              <h3 class="news-headline">Book Launch Feature: Apne Hi Wirse Ke Kirayadar (112 pp.)</h3>
+              <p class="news-excerpt">
+                Regional daily coverage (Vol. 57, No. 286) highlighting Dr Qazi's personal-capacity Urdu non-fiction book on cultural heritage and human dignity in the age of AI.
+              </p>
+              <div class="news-item-footer">
+                <a href="#press-gallery" class="news-item-action">Inspect Clipping ↗</a>
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value">36</div>
-              <div class="metric-label">Postgraduates supervised (28 graduated; 4 PhD, 32 MPhil)</div>
+
+            <div class="news-footer">
+              <div class="news-dots" id="news-dots" role="group" aria-label="Select news item"></div>
+              <div class="news-jump-links">
+                <a href="#press-gallery" class="news-jump-link">All Press (19) ↓</a>
+                <span aria-hidden="true">·</span>
+                <a href="#press-date-seed" class="news-jump-link">Patent Slides ↓</a>
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value">3</div>
-              <div class="metric-label">IUCN Commissions (CEC, CAC &amp; WCPA, 2026–2029)</div>
+          </aside>
+
+          <aside class="snapshot-card snapshot-card--compact" aria-label="Research Record Summary">
+            <div class="snapshot-header">
+              <h2 class="snapshot-title">Research Record</h2>
+              <span class="snapshot-date">Updated Dec 2026</span>
             </div>
-          </div>
-          <p class="snapshot-footnote">
-            Metrics follow Web of Science, Scopus, and repository DOI records. Complete publication index is maintained on ORCID and Scopus.
-          </p>
-        </aside>
+            <div class="metrics-grid metrics-grid--compact">
+              <div class="metric-box">
+                <div class="metric-value">27</div>
+                <div class="metric-label">Peer-reviewed papers (10 WoS JIF; cum. IF 23.9)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">18</div>
+                <div class="metric-label">Open-science DOIs on PANGAEA &amp; Zenodo</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">36</div>
+                <div class="metric-label">Postgraduates supervised (28 graduated)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">3</div>
+                <div class="metric-label">IUCN Commissions (CEC, CAC &amp; WCPA)</div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -925,12 +963,12 @@
 
             <div class="press-toolbar">
               <div class="press-filters" id="press-filters" role="tablist" aria-label="Filter press clippings by category">
-                <button type="button" class="filter-btn is-active" data-press-filter="all" aria-selected="true">All (18)</button>
+                <button type="button" class="filter-btn is-active" data-press-filter="all" aria-selected="true">All (19)</button>
                 <button type="button" class="filter-btn" data-press-filter="english" aria-selected="false">National &amp; English Press (7)</button>
-                <button type="button" class="filter-btn" data-press-filter="urdu" aria-selected="false">Urdu Science, Book &amp; Cultural Outreach (6)</button>
+                <button type="button" class="filter-btn" data-press-filter="urdu" aria-selected="false">Urdu Science, Book &amp; Cultural Outreach (7)</button>
                 <button type="button" class="filter-btn" data-press-filter="patent" aria-selected="false">Announcements, IP &amp; Credentials (5)</button>
               </div>
-              <div class="press-count" id="press-count">Showing 18 of 18 items</div>
+              <div class="press-count" id="press-count">Showing 19 of 19 items</div>
             </div>
 
             <div class="press-grid" id="press-grid">
@@ -940,7 +978,7 @@
             <div class="bilingual-note">
               <h4>Bilingual Science &amp; Cultural Outreach (English &amp; Urdu)</h4>
               <p>
-                Aligned with voluntary technical service as <strong>Member, IUCN CEC, CAC and WCPA (2026–2029)</strong>, public writing spans both English dailies (<em>Minute Mirror</em>, <em>Dawn</em>, <em>Business Recorder</em>, <em>Daily The Climax</em>) and regional Urdu newspapers—including freshwater food-safety outreach and the published 112-page Urdu non-fiction book <em>Apne Hi Wirse Ke Kirayadar</em> (اپنے ہی ورثے کے کرایہ دار; personal capacity), critically reviewed in <em>Daily Kainat</em>, Bahawalpur (16 Dec 2026, Vol. 81, No. 271) and featured in <em>The Daily Sutlej</em>, Bahawalpur (17 Dec 2026, Vol. 57, No. 286), building on the earlier syndicated column series (<strong>3 installments across 11 print appearances, Nov–Dec 2026</strong>, in 7 Urdu dailies: <em>Roznama Awami Awaz News</em>, <em>Roznama Sada-e-Millat</em>, <em>Daily Rehbar</em>, <em>The Daily Qayadat</em>, <em>Daily Sultan</em>, <em>Daily Ailaan-e-Jang</em>, and <em>Daily Nawabzada</em>). <a href="assets/press/urdu-columns-portfolio-public-2026.pdf" target="_blank" rel="noopener noreferrer"><strong>Download 11-Clipping Portfolio PDF (Public Edition) ↗</strong></a>
+                Aligned with voluntary technical service as <strong>Member, IUCN CEC, CAC and WCPA (2026–2029)</strong>, public writing spans English dailies (<em>Minute Mirror</em>, <em>Dawn</em>, <em>Business Recorder</em>, <em>Daily The Climax</em>), online Urdu essays—including <a href="https://humsub.com.pk/n/64483/2026/12/16/dr-adnan-ahmad-qazi/" target="_blank" rel="noopener noreferrer"><em>HumSub</em> (16 Dec 2026, “From Lake Valencia to the Sutlej River: When Humans Alter the Course of Water”) ↗</a>—and regional Urdu newspapers, including freshwater food-safety outreach and the published 112-page Urdu non-fiction book <em>Apne Hi Wirse Ke Kirayadar</em> (اپنے ہی ورثے کے کرایہ دار; personal capacity), critically reviewed in <em>Daily Kainat</em>, Bahawalpur (16 Dec 2026, Vol. 81, No. 271) and featured in <em>The Daily Sutlej</em>, Bahawalpur (17 Dec 2026, Vol. 57, No. 286), building on the earlier syndicated column series (<strong>3 installments across 11 print appearances, Nov–Dec 2026</strong>, in 7 Urdu dailies: <em>Roznama Awami Awaz News</em>, <em>Roznama Sada-e-Millat</em>, <em>Daily Rehbar</em>, <em>The Daily Qayadat</em>, <em>Daily Sultan</em>, <em>Daily Ailaan-e-Jang</em>, and <em>Daily Nawabzada</em>). <a href="assets/press/urdu-columns-portfolio-public-2026.pdf" target="_blank" rel="noopener noreferrer"><strong>Download 11-Clipping Portfolio PDF (Public Edition) ↗</strong></a>
               </p>
               <p>
                 Institutional media leadership as Public Relations Officer / Media Coordinator (Nov 2025 – Jul 2026) generated 237+ press clippings across 63 newspapers, alongside three Letters of Appreciation from the Punjab Textbook Board and acknowledgement from Oxford University Press.
