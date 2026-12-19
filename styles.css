@@ -1243,6 +1243,29 @@ i {
   margin: 0 0 10px;
 }
 
+.doi-summary {
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  margin: 0 0 10px;
+}
+
+.doi-version-meta {
+  margin-top: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.doi-version-meta a {
+  color: var(--teal);
+}
+
+.doi-version-meta a:hover {
+  text-decoration: underline;
+}
+
 .doi-tags {
   display: flex;
   flex-wrap: wrap;

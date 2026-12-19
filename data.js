@@ -399,13 +399,16 @@ window.QAZI_DATA = {
       id: "code-03",
       category: "code",
       categoryLabel: "Python Code",
-      title: "Scripts and derived data for a two-ceiling screen of adsorptive metal recovery, v1.0",
-      authors: "Qazi, A.A. (2026)",
+      title: "Reproducible Code & Audit Release (v1.1): Two-Ceiling Screen for Metal Recovery from Dilute Water",
+      authors: "Qazi, A.A. (2026) · Supporting Journal of Water Process Engineering (JWPE-D-26-09132R2 / JWPE 111413)",
       repo: "Zenodo",
-      doi: "10.5281/zenodo.22887981",
-      license: "Open Source",
-      sites: ["Water Treatment Modelling"],
-      tags: ["Python", "Adsorption", "Metal Recovery"]
+      doi: "10.5281/zenodo.25408556",
+      conceptDoi: "10.5281/zenodo.22887980",
+      predecessorDoi: "10.5281/zenodo.22887981",
+      license: "MIT License",
+      summary: "Open-source calculation and plotting package (code/two_ceiling_r1.py, code/figures_r1.py, data/two_ceiling_r1_results.json) reproducing worked-example mass-balance ceilings, sensitivity checks, and 24-study fixed-bed audit metadata for Capacity is a ceiling, not a forecast.",
+      sites: ["Water Treatment Modelling", "24-Study Fixed-Bed Audit"],
+      tags: ["Python", "MIT License", "Mass-Balance Ceilings", "JWPE 111413"]
     },
     {
       id: "manual-01",
@@ -493,6 +496,16 @@ window.QAZI_DATA = {
   ],
 
   latestNews: [
+    {
+      id: "news-zenodo-two-ceiling-v1-1",
+      date: "19 Dec 2026",
+      outlet: "Zenodo Open Code · JWPE 111413",
+      tag: "Code v1.1",
+      title: "Reproducible Code & Audit Release (v1.1): Two-Ceiling Screen for Metal Recovery from Dilute Water",
+      excerpt: "MIT-licensed Python package (code/two_ceiling_r1.py, figures_r1.py, 24-study fixed-bed audit metadata) supporting Journal of Water Process Engineering (JWPE-D-26-09132R2 / JWPE 111413). Concept DOI: 10.5281/zenodo.22887980.",
+      actionLabel: "Open Zenodo Release v1.1 ↗",
+      url: "https://zenodo.org/records/25408556"
+    },
     {
       id: "news-sutlej-book-2026-12-17",
       date: "17 Dec 2026",

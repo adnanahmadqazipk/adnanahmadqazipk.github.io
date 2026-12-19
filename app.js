@@ -462,8 +462,11 @@
       const haystack = [
         item.title,
         item.authors,
+        item.summary || "",
         item.repo,
         item.doi,
+        item.conceptDoi || "",
+        item.predecessorDoi || "",
         item.categoryLabel,
         ...(item.sites || []),
         ...(item.tags || [])
@@ -501,6 +504,21 @@
         const tagsHtml = [...(item.sites || []).slice(0, 2), ...(item.tags || []).slice(0, 2)]
           .map((t) => `<span class="doi-tag">${formatScientific(t)}</span>`)
           .join("");
+        const summaryHtml = item.summary
+          ? `<p class="doi-summary">${escapeHtml(item.summary)}</p>`
+          : "";
+        const versionLinks = [];
+        if (item.conceptDoi) {
+          const conceptUrl = `https://doi.org/${encodeURIComponent(item.conceptDoi).replace(/%2F/g, "/")}`;
+          versionLinks.push(`Concept (latest): <a href="${conceptUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.conceptDoi)}</a>`);
+        }
+        if (item.predecessorDoi) {
+          const predUrl = `https://doi.org/${encodeURIComponent(item.predecessorDoi).replace(/%2F/g, "/")}`;
+          versionLinks.push(`v1.0: <a href="${predUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.predecessorDoi)}</a>`);
+        }
+        const versionMetaHtml = versionLinks.length > 0
+          ? `<div class="doi-version-meta">${versionLinks.join(" · ")}</div>`
+          : "";
 
         return `
           <article class="doi-card">
@@ -511,7 +529,9 @@
               </div>
               <h3>${formatScientific(item.title)}</h3>
               <p class="doi-authors">${escapeHtml(item.authors)}</p>
+              ${summaryHtml}
               <div class="doi-tags">${tagsHtml}</div>
+              ${versionMetaHtml}
             </div>
             <div class="doi-card-footer">
               <a href="${doiUrl}" class="doi-link" target="_blank" rel="noopener noreferrer" title="Resolve DOI">
