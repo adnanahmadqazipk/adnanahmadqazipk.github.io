@@ -400,15 +400,15 @@ window.QAZI_DATA = {
       category: "code",
       categoryLabel: "Python Code",
       title: "Reproducible Code & Audit Release (v1.1): Two-Ceiling Screen for Metal Recovery from Dilute Water",
-      authors: "Qazi, A.A. (2026) · Supporting Journal of Water Process Engineering (JWPE-D-26-09132R2 / JWPE 111413)",
+      authors: "Qazi, A.A. (2026) · Supporting accepted review in Journal of Water Process Engineering (JWPE-D-26-09132R2 / JWPE 111413)",
       repo: "Zenodo",
       doi: "10.5281/zenodo.25408556",
       conceptDoi: "10.5281/zenodo.22887980",
       predecessorDoi: "10.5281/zenodo.22887981",
-      license: "MIT License",
-      summary: "Open-source calculation and plotting package (code/two_ceiling_r1.py, code/figures_r1.py, data/two_ceiling_r1_results.json) reproducing worked-example mass-balance ceilings, sensitivity checks, and 24-study fixed-bed audit metadata for Capacity is a ceiling, not a forecast.",
+      license: "MIT / CC BY 4.0",
+      summary: "Open-source calculation and plotting package (code/two_ceiling_r1.py, code/figures_r1.py, data/two_ceiling_r1_results.json; Code MIT · Data CC BY 4.0) reproducing worked-example mass-balance ceilings, sensitivity checks, and 24-study fixed-bed audit metadata for Capacity is a ceiling, not a forecast.",
       sites: ["Water Treatment Modelling", "24-Study Fixed-Bed Audit"],
-      tags: ["Python", "MIT License", "Mass-Balance Ceilings", "JWPE 111413"]
+      tags: ["Python", "MIT / CC BY 4.0", "Mass-Balance Ceilings", "JWPE 111413"]
     },
     {
       id: "manual-01",
@@ -570,6 +570,20 @@ window.QAZI_DATA = {
   ],
 
   pressGallery: [
+    {
+      id: "press-zenodo-two-ceiling-v1-1-2026-12-19",
+      category: "patent",
+      categoryLabel: "Announcements, IP & Credentials",
+      outlet: "Zenodo · Open Code Release v1.1",
+      date: "19 Dec 2026",
+      title: "Open Code Release (v1.1): Two-Ceiling Screen for Metal Recovery from Dilute Water",
+      caption: "Reproducible calculation and plotting package (code/two_ceiling_r1.py, code/figures_r1.py, data/two_ceiling_r1_results.json; Code MIT · Data CC BY 4.0) supporting the accepted Journal of Water Process Engineering review (JWPE-D-26-09132R2 / JWPE 111413). v1.1 DOI: 10.5281/zenodo.25408556 · Concept DOI: 10.5281/zenodo.22887980.",
+      image: "assets/images/zenodo-two-ceiling-v1-1-2026-12-19.jpg",
+      pdf: null,
+      url: "https://zenodo.org/records/25408556",
+      urlLabel: "Open Zenodo v1.1 ↗",
+      badge: "Open Code v1.1 · Zenodo"
+    },
     {
       id: "press-sutlej-book-2026-12-17",
       category: "urdu",
