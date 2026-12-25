@@ -1319,6 +1319,165 @@ i {
   color: var(--teal);
 }
 
+/* Open Teaching Manuals subsection */
+.manuals-subsection {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.manuals-subsection h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.manuals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.manual-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.manual-card:hover {
+  border-color: var(--teal);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.manual-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.32;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.manual-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--teal);
+  margin: 0 0 10px;
+}
+
+.manual-desc {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.manual-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.manual-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.manual-link--primary {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--teal);
+}
+
+.manual-link--primary:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #ffffff;
+}
+
+.manual-link--secondary {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.manual-link--secondary:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.manual-link--doi {
+  background: var(--surface);
+  color: var(--teal);
+  border-color: var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.manual-link--doi:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.cat-upcoming {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+}
+
+.manual-card--upcoming {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px dashed var(--border-strong);
+  border-top: 3px dashed var(--border-strong);
+  box-shadow: none;
+}
+
+.manual-card--upcoming:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border-strong);
+}
+
+.manual-card--upcoming .manual-subtitle {
+  color: var(--ochre);
+}
+
+.manual-upcoming-foot {
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
+.urdu-inline {
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: 600;
+}
+
 /* Selected Peer-Reviewed Publications subsection */
 .pubs-subsection {
   margin-top: 48px;
@@ -2727,6 +2886,7 @@ i {
   }
 
   .doi-grid,
+  .manuals-grid,
   .press-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2781,6 +2941,7 @@ i {
   }
 
   .doi-grid,
+  .manuals-grid,
   .press-grid,
   .highlights-grid,
   .enquiries-grid {

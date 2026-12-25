@@ -418,7 +418,7 @@ window.QAZI_DATA = {
       authors: "Qazi, A.A. (2026)",
       repo: "Zenodo",
       doi: "10.5281/zenodo.24631011",
-      license: "CC BY 4.0",
+      license: "CC BY-NC-SA 4.0",
       sites: ["Open Educational Resource"],
       tags: ["MPhil Zoology", "Aquaculture", "OER Teaching Manual"]
     },
