@@ -510,7 +510,7 @@ window.QAZI_DATA = {
       authors: "Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al. (senior author: Qazi, A.A.)",
       journal: "Pakistan Journal of Scientific and Industrial Research, Series B",
       badge: "Senior author · Accepted (Aug 2026)",
-      note: "Ref: PJSIR-11376-BA/4382 (in press)",
+      note: "(PJSIR-11376-BA/4382; expected 2027–2028)",
       doi: null
     }
   ],
@@ -675,7 +675,10 @@ window.QAZI_DATA = {
       date: "12 Mar 2026",
       title: "Microplastics menace in rivers",
       caption: "Lead editorial citing Dr Qazi's CUVAS research on microplastic contamination in freshwater fish from Panjnad and Taunsa barrages.",
-      image: "assets/press/business-recorder-2026-03-12.jpg",
+      /* Drop assets/press/business-recorder-2026-03-12.jpg here if a preview scan is added later */
+      image: null,
+      credentialHeader: true,
+      headerKicker: "Editorial · PDF",
       pdf: "assets/press/business-recorder-2026-03-12.pdf",
       badge: "Editorial · PDF"
     },
@@ -735,7 +738,10 @@ window.QAZI_DATA = {
       date: "14 Feb 2026",
       title: "Silent Crisis in Our Rivers",
       caption: "Regional English daily feature examining freshwater river pollution and ecological monitoring in South Punjab.",
-      image: "assets/press/climax-silent-crisis-2026-02-14.jpg",
+      /* Drop assets/press/climax-silent-crisis-2026-02-14.jpg here if an archival clipping scan is added later */
+      image: null,
+      credentialHeader: true,
+      headerKicker: "Archive Feature",
       pdf: null,
       badge: "Archive Feature"
     },
@@ -786,7 +792,10 @@ window.QAZI_DATA = {
       date: "9 Mar 2026",
       title: "Urdu Science Outreach — Blue Economy & Rivers",
       caption: "Published across four Urdu dailies connecting Indus Basin river health to Pakistan's sustainable blue economy.",
-      image: "assets/press/blue-economy-urdu-2026-03-09.jpg",
+      /* Drop assets/press/blue-economy-urdu-2026-03-09.jpg here if an archival clipping scan is added later */
+      image: null,
+      credentialHeader: true,
+      headerKicker: "Urdu Science Outreach",
       pdf: null,
       badge: "4 Urdu Dailies"
     },
@@ -832,13 +841,16 @@ window.QAZI_DATA = {
       category: "patent",
       categoryLabel: "Announcements, IP & Credentials",
       outlet: "CABI / SciDev.Net (SCRIPT)",
-      date: "19 Nov 2026",
+      date: "18 Nov 2026",
       title: "Science Communication for Researchers Certificate",
-      caption: "Certificate of Participation: How to make research findings interesting to the media, policymakers and public (18 Nov 2026).",
+      caption: "Certificate of Participation: How to make research findings interesting to the media, policymakers and public (Credential issued 19 Nov 2026 via Certifier).",
       /* Drop assets/images/cabi-scidev-cert.png into repo and set image path here if certificate scan is added */
       image: null,
       credentialHeader: true,
+      headerKicker: "Verified Credential",
       pdf: null,
+      url: "https://credsverse.com/credentials/4022c739-b0a0-4c47-927f-b4d3749a1afe",
+      urlLabel: "Verify Credential ↗",
       badge: "Verified Credential"
     }
   ]

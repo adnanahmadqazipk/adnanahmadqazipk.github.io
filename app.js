@@ -860,12 +860,23 @@
             </button>
           `;
         } else if (item.credentialHeader) {
-          mediaHtml = `
-            <div class="press-thumb-credential" aria-hidden="true">
-              <span class="cred-kicker">Verified Credential</span>
-              <span class="cred-mark">${escapeHtml(item.outlet)}</span>
-            </div>
-          `;
+          const headerKicker = item.headerKicker || "Verified Credential";
+          const headerHref = item.url || item.pdf;
+          if (headerHref) {
+            mediaHtml = `
+              <a class="press-thumb-credential press-thumb-link" href="${escapeHtml(headerHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.urlLabel || item.pdfLabel || item.title)}">
+                <span class="cred-kicker">${escapeHtml(headerKicker)}</span>
+                <span class="cred-mark">${escapeHtml(item.outlet)}</span>
+              </a>
+            `;
+          } else {
+            mediaHtml = `
+              <div class="press-thumb-credential" aria-hidden="true">
+                <span class="cred-kicker">${escapeHtml(headerKicker)}</span>
+                <span class="cred-mark">${escapeHtml(item.outlet)}</span>
+              </div>
+            `;
+          }
         } else if (item.url) {
           mediaHtml = `
             <a class="press-thumb-btn press-thumb-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read online article: ${escapeHtml(item.title)}">
