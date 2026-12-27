@@ -37,18 +37,33 @@
     }, 2400);
   }
 
-  function copyToClipboard(text, label) {
+  function flashCopiedButton(btn) {
+    if (!btn) return;
+    if (!btn.dataset.origLabel) {
+      btn.dataset.origLabel = btn.textContent.trim();
+    }
+    btn.textContent = "Copied!";
+    btn.classList.add("is-copied");
+    clearTimeout(btn._copyResetTimer);
+    btn._copyResetTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.origLabel;
+      btn.classList.remove("is-copied");
+    }, 1800);
+  }
+
+  function copyToClipboard(text, label, triggerBtn) {
+    const onSuccess = () => {
+      showToast(`Copied ${label}: ${text}`);
+      flashCopiedButton(triggerBtn);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        () => showToast(`Copied ${label}: ${text}`),
-        () => fallbackCopy(text, label)
-      );
+      navigator.clipboard.writeText(text).then(onSuccess, () => fallbackCopy(text, label, triggerBtn));
     } else {
-      fallbackCopy(text, label);
+      fallbackCopy(text, label, triggerBtn);
     }
   }
 
-  function fallbackCopy(text, label) {
+  function fallbackCopy(text, label, triggerBtn) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
@@ -58,6 +73,7 @@
     try {
       document.execCommand("copy");
       showToast(`Copied ${label}: ${text}`);
+      flashCopiedButton(triggerBtn);
     } catch {
       showToast(`Unable to copy ${label}`);
     }
@@ -84,8 +100,68 @@
   const copyEmailBtn = document.getElementById("copy-email-btn");
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", () => {
-      copyToClipboard(DATA.profile.email, "email");
+      copyToClipboard(DATA.profile.email, "email", copyEmailBtn);
     });
+  }
+
+  /* ---------- Reading Progress, Scroll-Spy & Back-to-Top ---------- */
+  function initScrollNavigation() {
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTopBtn = document.getElementById("back-to-top");
+    const navAnchors = Array.from(document.querySelectorAll("#primary-nav a[href^='#']"));
+    const sections = navAnchors
+      .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+      .filter((item) => item.el);
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let ticking = false;
+
+    function updateOnScroll() {
+      ticking = false;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${ratio})`;
+      }
+
+      if (backToTopBtn) {
+        const showTop = scrollTop > window.innerHeight * 0.85;
+        backToTopBtn.classList.toggle("is-visible", showTop);
+      }
+
+      if (sections.length > 0) {
+        const marker = scrollTop + 140;
+        let current = null;
+        for (const item of sections) {
+          if (item.el.offsetTop <= marker) {
+            current = item;
+          }
+        }
+        sections.forEach((item) => {
+          const active = item === current;
+          item.link.classList.toggle("is-current", active);
+          if (active) item.link.setAttribute("aria-current", "location");
+          else item.link.removeAttribute("aria-current");
+        });
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
+
+    updateOnScroll();
   }
 
   /* ========================================================================
@@ -126,6 +202,8 @@
     });
   }
 
+  let dossierExpandedId = null;
+
   function renderDossier(barrage) {
     if (!dossierContainer || !barrage) return;
 
@@ -140,7 +218,12 @@
       .map((m) => `<span class="matrix-chip">${escapeHtml(m)}</span>`)
       .join("");
 
-    const doisHtml = barrage.dois
+    const INITIAL_DOI_LIMIT = 3;
+    const isExpanded = dossierExpandedId === barrage.id;
+    const hasMoreDois = barrage.dois.length > INITIAL_DOI_LIMIT;
+    const visibleDois = isExpanded ? barrage.dois : barrage.dois.slice(0, INITIAL_DOI_LIMIT);
+
+    const doisHtml = visibleDois
       .map(
         (d) => `
           <a
@@ -158,6 +241,12 @@
         `
       )
       .join("");
+
+    const expandToggleHtml = hasMoreDois
+      ? `<button type="button" class="dossier-expand-btn" id="dossier-expand-btn" aria-expanded="${String(isExpanded)}">
+           ${isExpanded ? `Show fewer DOIs ↑` : `Show all ${barrage.dois.length} DOIs ↓`}
+         </button>`
+      : "";
 
     dossierContainer.innerHTML = `
       <div class="dossier-top">
@@ -181,6 +270,7 @@
       <div class="dossier-block">
         <h4>Linked Repository DOIs (${barrage.dois.length})</h4>
         <div class="dossier-dois">${doisHtml}</div>
+        ${expandToggleHtml}
       </div>
 
       <div>
@@ -189,6 +279,14 @@
         </button>
       </div>
     `;
+
+    const expandBtn = document.getElementById("dossier-expand-btn");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        dossierExpandedId = isExpanded ? null : barrage.id;
+        renderDossier(barrage);
+      });
+    }
 
     const filterJumpBtn = document.getElementById("filter-showcase-by-site");
     if (filterJumpBtn) {
@@ -334,9 +432,19 @@
       return;
     }
 
+    const isTouchLike =
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+      "ontouchstart" in window ||
+      window.innerWidth <= 980;
+
     map = L.map("indus-map", {
       scrollWheelZoom: false,
-      zoomControl: true
+      zoomControl: true,
+      minZoom: 7,
+      maxZoom: 16,
+      dragging: !isTouchLike,
+      touchZoom: !isTouchLike,
+      tap: false
     });
 
     const osmLayer = L.tileLayer(
@@ -402,7 +510,45 @@
       markerMap.set(barrage.id, marker);
     });
 
-    map.fitBounds(bounds.pad(0.28));
+    const fitCorridorBounds = () => {
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 8 });
+    };
+
+    map.setMaxBounds(bounds.pad(0.65));
+    map.options.maxBoundsViscosity = 0.7;
+    fitCorridorBounds();
+
+    // Mobile vertical-scroll protection toggle ("Tap to unlock map" / "Lock map")
+    const mapLockBtn = document.getElementById("map-lock-btn");
+    if (mapLockBtn) {
+      let mapUnlocked = !isTouchLike;
+      const syncMapLockUi = () => {
+        if (mapUnlocked) {
+          map.dragging.enable();
+          map.touchZoom.enable();
+          mapLockBtn.textContent = "Lock map";
+          mapLockBtn.setAttribute("aria-pressed", "true");
+          mapLockBtn.setAttribute("aria-label", "Lock map to resume smooth page scrolling");
+          mapLockBtn.classList.add("is-unlocked");
+        } else {
+          map.dragging.disable();
+          map.touchZoom.disable();
+          mapLockBtn.textContent = "Tap to unlock map";
+          mapLockBtn.setAttribute("aria-pressed", "false");
+          mapLockBtn.setAttribute("aria-label", "Unlock map panning and zooming");
+          mapLockBtn.classList.remove("is-unlocked");
+        }
+      };
+
+      if (isTouchLike) {
+        mapLockBtn.hidden = false;
+        syncMapLockUi();
+        mapLockBtn.addEventListener("click", () => {
+          mapUnlocked = !mapUnlocked;
+          syncMapLockUi();
+        });
+      }
+    }
 
     // Layer switcher & reset view
     document.querySelectorAll(".map-toggle-btn[data-layer]").forEach((btn) => {
@@ -424,7 +570,7 @@
     const resetBtn = document.getElementById("reset-map-btn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        map.fitBounds(bounds.pad(0.28));
+        fitCorridorBounds();
       });
     }
 
@@ -537,7 +683,7 @@
               <a href="${doiUrl}" class="doi-link" target="_blank" rel="noopener noreferrer" title="Resolve DOI">
                 ${escapeHtml(item.doi)} ↗
               </a>
-              <button type="button" class="copy-btn" data-copy-doi="${escapeHtml(item.doi)}">
+              <button type="button" class="copy-btn" data-copy-doi="${escapeHtml(item.doi)}" aria-label="Copy DOI ${escapeHtml(item.doi)}">
                 Copy DOI
               </button>
             </div>
@@ -548,7 +694,7 @@
 
     doiGrid.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        copyToClipboard(`https://doi.org/${btn.dataset.copyDoi}`, "DOI");
+        copyToClipboard(`https://doi.org/${btn.dataset.copyDoi}`, "DOI", btn);
       });
     });
   }
@@ -565,27 +711,50 @@
   }
 
   /* ---------- Selected Publications ---------- */
+  function renderPublicationCard(p) {
+    const doiMarkup = p.doi
+      ? ` · <a href="https://doi.org/${encodeURIComponent(p.doi).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" class="pub-doi-link">doi:${escapeHtml(p.doi)} ↗</a>`
+      : "";
+    const codeDoiMarkup = p.codeDoi
+      ? ` · <a href="https://doi.org/${encodeURIComponent(p.codeDoi).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" class="pub-doi-link">Code v1.1 DOI ↗</a>`
+      : "";
+    const noteMarkup = p.note
+      ? `<p class="pub-ref-note">${escapeHtml(p.note)}${codeDoiMarkup}</p>`
+      : "";
+    const acceptedClass = p.status === "accepted" ? " pub-item--accepted" : "";
+    const badgeClass = p.status === "accepted" ? " pub-badge--accepted" : "";
+
+    return `
+      <article class="pub-item${acceptedClass}">
+        <div class="pub-meta-row">
+          <span class="pub-year">${escapeHtml(p.year)}</span>
+          <span class="pub-badge${badgeClass}">${escapeHtml(p.badge)}</span>
+        </div>
+        <h4 class="pub-title">${formatScientific(p.title)}</h4>
+        <p class="pub-authors">${escapeHtml(p.authors)}</p>
+        <p class="pub-journal"><em>${escapeHtml(p.journal)}</em>${doiMarkup}</p>
+        ${noteMarkup}
+      </article>
+    `;
+  }
+
   function renderPublications() {
     const pubList = document.getElementById("pub-list");
     if (!pubList) return;
-    pubList.innerHTML = DATA.selectedPublications
-      .map((p) => {
-        const doiMarkup = p.doi
-          ? ` · <a href="https://doi.org/${encodeURIComponent(p.doi).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:${escapeHtml(p.doi)} ↗</a>`
-          : "";
-        return `
-          <article class="pub-item">
-            <div class="pub-meta-row">
-              <span class="pub-year">${escapeHtml(p.year)}</span>
-              <span class="pub-badge">${escapeHtml(p.badge)}</span>
-            </div>
-            <h4 class="pub-title">${formatScientific(p.title)}</h4>
-            <p class="pub-authors">${escapeHtml(p.authors)}</p>
-            <p class="pub-journal"><em>${escapeHtml(p.journal)}</em>${doiMarkup}</p>
-          </article>
-        `;
-      })
-      .join("");
+    const published = DATA.selectedPublications.filter((p) => p.status !== "accepted");
+    const accepted = DATA.selectedPublications.filter((p) => p.status === "accepted");
+
+    const parts = published.map(renderPublicationCard);
+    if (accepted.length > 0) {
+      parts.push(`
+        <div class="pub-group-divider" role="heading" aria-level="4">
+          <span>Accepted &amp; In Press (2026)</span>
+        </div>
+      `);
+      parts.push(...accepted.map(renderPublicationCard));
+    }
+
+    pubList.innerHTML = parts.join("");
   }
 
   /* ========================================================================
@@ -675,17 +844,27 @@
 
         let mediaHtml = "";
         if (item.image) {
+          const posStyle = item.thumbPosition
+            ? ` style="object-position: ${escapeHtml(item.thumbPosition)};"`
+            : "";
           mediaHtml = `
             <button type="button" class="press-thumb-btn" data-open-lightbox="${escapeHtml(item.id)}" aria-label="View full clipping: ${escapeHtml(item.title)}">
               <img
                 src="${escapeHtml(item.image)}"
                 alt="${escapeHtml(item.outlet)} (${escapeHtml(item.date)}) — ${escapeHtml(item.title)}"
-                class="press-thumb"
+                class="press-thumb"${posStyle}
                 loading="lazy"
                 decoding="async"
               >
               <span class="press-zoom-pill">Inspect ↗</span>
             </button>
+          `;
+        } else if (item.credentialHeader) {
+          mediaHtml = `
+            <div class="press-thumb-credential" aria-hidden="true">
+              <span class="cred-kicker">Verified Credential</span>
+              <span class="cred-mark">${escapeHtml(item.outlet)}</span>
+            </div>
           `;
         } else if (item.url) {
           mediaHtml = `
@@ -883,17 +1062,24 @@
       }
 
       let x0 = null;
+      let y0 = null;
       track.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
         x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
         stop();
       }, { passive: true });
       track.addEventListener("touchend", (e) => {
-        if (x0 === null) return;
+        if (x0 === null || y0 === null) return;
         const dx = e.changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+        const dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          go(dx < 0 ? i + 1 : i - 1);
+        }
         x0 = null;
+        y0 = null;
         start();
-      });
+      }, { passive: true });
 
       go(0);
       start();
@@ -1030,6 +1216,26 @@
       }
     }
 
+    let newsTouchX = null;
+    let newsTouchY = null;
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      newsTouchX = e.touches[0].clientX;
+      newsTouchY = e.touches[0].clientY;
+      stop();
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (newsTouchX === null || newsTouchY === null) return;
+      const dx = e.changedTouches[0].clientX - newsTouchX;
+      const dy = e.changedTouches[0].clientY - newsTouchY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        render(dx < 0 ? idx + 1 : idx - 1);
+      }
+      newsTouchX = null;
+      newsTouchY = null;
+      restart();
+    }, { passive: true });
+
     box.addEventListener("mouseenter", stop);
     box.addEventListener("mouseleave", start);
     box.addEventListener("focusin", stop);
@@ -1044,6 +1250,7 @@
   }
 
   /* ---------- Boot ---------- */
+  initScrollNavigation();
   initMap();
   renderOpenScience();
   renderPublications();

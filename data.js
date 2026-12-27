@@ -439,6 +439,7 @@ window.QAZI_DATA = {
   selectedPublications: [
     {
       year: "2026",
+      status: "published",
       title: "From exposure to effect: oxidative stress biomarkers as chemical–biological indicators of heavy metal toxicity in freshwater fish",
       authors: "Qazi, A.A.",
       journal: "Journal of Applied Toxicology (Wiley)",
@@ -447,6 +448,7 @@ window.QAZI_DATA = {
     },
     {
       year: "2025",
+      status: "published",
       title: "Unveiling the microplastics menace in freshwater fishes: evidence from the Panjnad Barrage, South Punjab, Pakistan",
       authors: "Raheel, S.M.M.U.D., Qazi, A.A., Latif, M., Naz, H., Waqas, Y. & Lackner, M.",
       journal: "Fishes, 10(5), 198",
@@ -455,6 +457,7 @@ window.QAZI_DATA = {
     },
     {
       year: "2023",
+      status: "published",
       title: "Incidence of dog bite injuries and its associated factors in Punjab province of Pakistan",
       authors: "Alfahad, M., Butt, F., Aslam, M.A., Abbas, T. & Qazi, A.A.",
       journal: "Science in One Health, 1, 100007",
@@ -463,6 +466,7 @@ window.QAZI_DATA = {
     },
     {
       year: "2023",
+      status: "published",
       title: "The level and distribution of selected organochlorine pesticides in water of River Satluj, Pakistan",
       authors: "Qazi, A.A., Ali, M., Latif, M., Naqvi, S.A.A. et al.",
       journal: "Brazilian Journal of Biology, 83, e246776",
@@ -471,6 +475,7 @@ window.QAZI_DATA = {
     },
     {
       year: "2022",
+      status: "published",
       title: "Presence of selected organochlorine pesticides in sediments and biota of River Satluj, Pakistan: first report",
       authors: "Qazi, A.A., Ali, M., Jabeen, F., Iqbal, R. et al.",
       journal: "Brazilian Journal of Biology, 83, e243905",
@@ -479,18 +484,33 @@ window.QAZI_DATA = {
     },
     {
       year: "2026",
+      status: "accepted",
       title: "Heavy metal burden in edible tissues of Catla catla and implications for food safety: a case study from Head Panjnad, Punjab",
       authors: "Qazi, A.A. (corresponding), Altaf, M.U., Wadood, F., Munawar, S.H., Sahar, Z., Waqas, Y., Farooq, Z., Awais, M. et al.",
       journal: "Pakistan Journal of Scientific and Industrial Research, Series B: Biological Sciences (PCSIR, Karachi)",
-      badge: "Corresponding author · Accepted 16 Dec 2026 (PJSIR-11380-BA-4386; expected 2027–2028)",
+      badge: "Corresponding · Accepted (Dec 2026)",
+      note: "Ref: PJSIR-11380-BA-4386 · Expected 2027–2028",
       doi: null
     },
     {
       year: "2026",
+      status: "accepted",
+      title: "Capacity is a ceiling, not a forecast: a critical review of feed and equilibrium limits on biosorbent metal recovery from dilute water",
+      authors: "Qazi, A.A.",
+      journal: "Journal of Water Process Engineering (Elsevier)",
+      badge: "Sole author · Accepted (Dec 2026)",
+      note: "Ref: JWPE-D-26-09132R2 / JWPE 111413 (in press; publisher DOI pending proofs)",
+      codeDoi: "10.5281/zenodo.25408556",
+      doi: null
+    },
+    {
+      year: "2026",
+      status: "accepted",
       title: "Human health risk assessment from heavy-metal contamination in common carp (Cyprinus carpio) from Taunsa Barrage, Pakistan",
-      authors: "Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al., Qazi, A.A.",
+      authors: "Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al. (senior author: Qazi, A.A.)",
       journal: "Pakistan Journal of Scientific and Industrial Research, Series B",
-      badge: "Accepted (28 Aug 2026; in press)",
+      badge: "Senior author · Accepted (Aug 2026)",
+      note: "Ref: PJSIR-11376-BA/4382 (in press)",
       doi: null
     }
   ],
@@ -803,6 +823,7 @@ window.QAZI_DATA = {
       title: "Provisional Patent Filing 1108/2026 Coverage",
       caption: "Regional Urdu press coverage of personal-capacity provisional patent application 1108/2026 (Patent Pending).",
       image: "assets/press/sultan-patent-2026-11-27.jpg",
+      thumbPosition: "center 23%",
       pdf: null,
       badge: "Urdu Press · Patent Pending"
     },
@@ -814,7 +835,9 @@ window.QAZI_DATA = {
       date: "19 Nov 2026",
       title: "Science Communication for Researchers Certificate",
       caption: "Certificate of Participation: How to make research findings interesting to the media, policymakers and public (18 Nov 2026).",
-      image: "assets/images/cabi-scidev-cert.png",
+      /* Drop assets/images/cabi-scidev-cert.png into repo and set image path here if certificate scan is added */
+      image: null,
+      credentialHeader: true,
       pdf: null,
       badge: "Verified Credential"
     }

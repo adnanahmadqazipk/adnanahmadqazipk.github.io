@@ -10,13 +10,16 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Dr Adnan Ahmad Qazi — Personal Academic Portfolio">
   <meta property="og:url" content="https://adnanahmadqazipk.github.io/">
   <meta property="og:title" content="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicology &amp; Indus Basin Open Science">
   <meta property="og:description" content="Interactive Indus Basin barrage research map, 18 open-science DOIs (PANGAEA &amp; Zenodo), peer-reviewed publications, IUCN commission service, and collaboration enquiries.">
-  <meta property="og:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-headshot.jpg">
+  <meta property="og:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-portrait-editorial.jpg">
   <meta property="og:image:alt" content="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicologist">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-headshot.jpg">
+  <meta name="twitter:title" content="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicology &amp; Indus Basin Open Science">
+  <meta name="twitter:description" content="Interactive Indus Basin barrage research map, 18 open-science DOIs (PANGAEA &amp; Zenodo), peer-reviewed publications, and IUCN commission service.">
+  <meta name="twitter:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-portrait-editorial.jpg">
 
   <!-- Structured Data (Schema.org Person) -->
   <script type="application/ld+json">
@@ -27,7 +30,13 @@
     "honorificPrefix": "Dr",
     "jobTitle": "Assistant Professor, Department of Zoology",
     "url": "https://adnanahmadqazipk.github.io/",
-    "image": "https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-headshot.jpg",
+    "image": "https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-portrait-editorial.jpg",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ORCID",
+      "value": "0000-0002-8446-8342",
+      "url": "https://orcid.org/0000-0002-8446-8342"
+    },
     "affiliation": {
       "@type": "Organization",
       "name": "Cholistan University of Veterinary and Animal Sciences (CUVAS), Bahawalpur"
@@ -35,17 +44,19 @@
     "email": "mailto:qadnanahmad@gmail.com",
     "knowsAbout": [
       "Aquatic Ecotoxicology",
-      "Heavy Metal Bioaccumulation",
-      "Freshwater Microplastics",
+      "Microplastics",
+      "Heavy-Metal Bioaccumulation",
+      "Freshwater Ecology",
+      "Indus Basin",
       "Oxidative Stress Biomarkers",
       "Indus Basin Freshwater Food Safety"
     ],
     "sameAs": [
       "https://orcid.org/0000-0002-8446-8342",
       "https://www.scopus.com/authid/detail.uri?authorId=59158123200",
+      "https://scholar.google.com/citations?user=4jcOR6EAAAAJ",
       "https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6",
-      "https://github.com/adnanahmadqazipk",
-      "https://scholar.google.com/citations?user=4jcOR6EAAAAJ"
+      "https://github.com/adnanahmadqazipk"
     ]
   }
   </script>
@@ -72,7 +83,7 @@
         </span>
       </a>
 
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
         Menu
       </button>
 
@@ -90,6 +101,7 @@
         </ul>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -103,12 +115,13 @@
           </div>
           <div class="hero-identity">
             <div class="hero-headshot-frame">
+              <!-- Portrait swap slot: active editorial portrait is assets/images/dr-adnan-qazi-portrait-editorial.jpg; original photo assets/images/dr-adnan-qazi-headshot.jpg is preserved untouched. Drop any future neutral-background portrait in assets/images/ and update src below. -->
               <img
-                src="assets/images/dr-adnan-qazi-headshot.jpg"
+                src="assets/images/dr-adnan-qazi-portrait-editorial.jpg"
                 alt="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicologist"
                 class="hero-headshot"
-                width="112"
-                height="124"
+                width="116"
+                height="116"
                 loading="eager"
                 decoding="sync"
               >
@@ -304,6 +317,7 @@
               <button type="button" class="map-toggle-btn" data-layer="satellite">Satellite</button>
               <button type="button" class="map-toggle-btn" id="reset-map-btn">Reset View</button>
             </div>
+            <button type="button" class="map-lock-btn" id="map-lock-btn" aria-pressed="false" aria-label="Unlock map panning and zooming" hidden>Tap to unlock map</button>
             <div id="indus-map" aria-label="Interactive Leaflet map of four Indus Basin barrage research sites in Punjab, Pakistan"></div>
           </div>
 
@@ -707,7 +721,7 @@
               <div class="manual-card-body">
                 <div class="doi-card-top">
                   <span class="cat-badge cat-upcoming">In Preparation</span>
-                  <span class="repo-tag">Urdu Edition · <span lang="ur" dir="rtl" class="urdu-inline">اردو</span></span>
+                  <span class="repo-tag">Urdu Edition · <bdi dir="rtl" lang="ur" class="urdu-inline">اردو</bdi></span>
                 </div>
                 <h4>Fish Farming Manual (Urdu Edition)</h4>
                 <p class="manual-subtitle">
@@ -766,18 +780,33 @@
               <p class="pub-journal"><em>Brazilian Journal of Biology, 83, e243905</em> · <a href="https://doi.org/10.1590/1519-6984.243905" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:0.76rem;">doi:10.1590/1519-6984.243905 ↗</a></p>
             </article>
 
-            <article class="pub-item">
-              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge">Corresponding author · Accepted 16 Dec 2026 (PJSIR-11380-BA-4386; expected 2027–2028)</span></div>
+            <div class="pub-group-divider" role="heading" aria-level="4">
+              <span>Accepted &amp; In Press (2026)</span>
+            </div>
+
+            <article class="pub-item pub-item--accepted">
+              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge pub-badge--accepted">Corresponding · Accepted (Dec 2026)</span></div>
               <h4 class="pub-title">Heavy metal burden in edible tissues of <em>Catla catla</em> and implications for food safety: a case study from Head Panjnad, Punjab</h4>
               <p class="pub-authors">Qazi, A.A. (corresponding), Altaf, M.U., Wadood, F., Munawar, S.H., Sahar, Z., Waqas, Y., Farooq, Z., Awais, M. et al.</p>
               <p class="pub-journal"><em>Pakistan Journal of Scientific and Industrial Research, Series B: Biological Sciences (PCSIR, Karachi)</em></p>
+              <p class="pub-ref-note">Ref: PJSIR-11380-BA-4386 · Expected 2027–2028</p>
             </article>
 
-            <article class="pub-item">
-              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge">Accepted (28 Aug 2026; in press)</span></div>
+            <!-- JWPE accepted review: publisher DOI/volume pending proofs — confirm exact citation details once proofs finalize -->
+            <article class="pub-item pub-item--accepted">
+              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge pub-badge--accepted">Sole author · Accepted (Dec 2026)</span></div>
+              <h4 class="pub-title">Capacity is a ceiling, not a forecast: a critical review of feed and equilibrium limits on biosorbent metal recovery from dilute water</h4>
+              <p class="pub-authors">Qazi, A.A.</p>
+              <p class="pub-journal"><em>Journal of Water Process Engineering (Elsevier)</em></p>
+              <p class="pub-ref-note">Ref: JWPE-D-26-09132R2 / JWPE 111413 (in press; publisher DOI pending proofs) · <a href="https://doi.org/10.5281/zenodo.25408556" target="_blank" rel="noopener noreferrer" class="pub-doi-link">Code v1.1 DOI ↗</a></p>
+            </article>
+
+            <article class="pub-item pub-item--accepted">
+              <div class="pub-meta-row"><span class="pub-year">2026</span><span class="pub-badge pub-badge--accepted">Senior author · Accepted (Aug 2026)</span></div>
               <h4 class="pub-title">Human health risk assessment from heavy-metal contamination in common carp (<em>Cyprinus carpio</em>) from Taunsa Barrage, Pakistan</h4>
-              <p class="pub-authors">Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al., Qazi, A.A.</p>
+              <p class="pub-authors">Mursaleen, M., Lateef, M., Naqvi, S.A.A., Sahar, Z., Farooq, Z., Awais, M. et al. (senior author: Qazi, A.A.)</p>
               <p class="pub-journal"><em>Pakistan Journal of Scientific and Industrial Research, Series B</em></p>
+              <p class="pub-ref-note">Ref: PJSIR-11376-BA/4382 (in press)</p>
             </article>
           </div>
         </div>
@@ -893,7 +922,12 @@
                   <p class="pc-kicker">Personal-Capacity Innovation &middot; In the Press</p>
                   <h3 class="pc-title">A date-seed feed additive for safer farmed fish</h3>
                 </div>
-                <div class="pc-count" aria-live="polite"><span class="pc-cur">1</span> / <span class="pc-tot">6</span></div>
+                <div class="pc-header-controls">
+                  <div class="pc-count" aria-live="polite"><span class="pc-cur">1</span> / <span class="pc-tot">6</span></div>
+                  <button class="news-ctrl-btn pc-prev" type="button" aria-label="Previous innovation slide">&#8249;</button>
+                  <button class="news-ctrl-btn pc-next" type="button" aria-label="Next innovation slide">&#8250;</button>
+                  <button class="news-ctrl-btn news-pause-btn pc-play" type="button" aria-label="Pause automatic slide rotation">Pause</button>
+                </div>
               </div>
 
               <div class="pc-frame">
@@ -915,12 +949,12 @@
                     <div class="pc-press">
                       <div>
                         <div class="pc-label">Press coverage</div>
-                        <img class="pc-mast" src="assets/press/climax-masthead.png" alt="Masthead of Daily The Climax, Bahawalpur, Thursday 26 November 2026" loading="lazy">
+                        <img class="pc-mast" src="assets/press/climax-masthead.png" alt="Masthead of Daily The Climax, Bahawalpur, Thursday 26 November 2026" loading="lazy" decoding="async">
                         <h3>&ldquo;Bahawalpur scientist files landmark patent to make farmed fish safer using date seeds&rdquo;</h3>
                         <p class="pc-small">Daily The Climax, Bahawalpur &middot; Vol.&nbsp;13 No.&nbsp;107 &middot; 26 November 2026. Click the clipping to read it in full.</p>
                       </div>
                       <a class="pc-clip" href="assets/press/climax-clipping.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full newspaper clipping in a new tab">
-                        <img src="assets/press/climax-clipping.png" alt="Newspaper clipping: Bahawalpur scientist files landmark patent to make farmed fish safer using date seeds" loading="lazy">
+                        <img src="assets/press/climax-clipping.png" alt="Newspaper clipping: Bahawalpur scientist files landmark patent to make farmed fish safer using date seeds" loading="lazy" decoding="async">
                       </a>
                     </div>
                   </article>
@@ -969,15 +1003,55 @@
                     <cite>&mdash; Dr Adnan Ahmad Qazi, sole inventor &amp; applicant (filed in a personal capacity)</cite>
                   </article>
                 </div>
-                <button class="pc-btn pc-prev" type="button" aria-label="Previous slide">&#8249;</button>
-                <button class="pc-btn pc-next" type="button" aria-label="Next slide">&#8250;</button>
               </div>
 
               <div class="pc-bar">
                 <div class="pc-dots" role="group" aria-label="Choose slide"></div>
-                <button class="pc-play" type="button" aria-label="Pause automatic slide rotation">Pause</button>
               </div>
             </section>
+          </article>
+
+          <!-- Personal-Capacity Books & Long-Form Public Writing -->
+          <article class="gov-card gov-card-wide" id="books-public-writing">
+            <span class="gov-tag gov-tag-personal">Personal Capacity · Books &amp; Public Writing</span>
+            <h3>Personal-Capacity Books &amp; Long-Form Public Writing</h3>
+            <p>
+              Independent literary and environmental-history non-fiction written in a personal capacity, complementing core scientific work on Pakistan's riverine ecology and cultural memory.
+            </p>
+            <div class="books-grid">
+              <div class="book-card">
+                <div class="book-meta-row">
+                  <span class="book-status book-status--published">Published · 112 pp.</span>
+                  <span class="book-cap">Personal Capacity</span>
+                </div>
+                <h4>Apne Hi Wirse Ke Kirayadar</h4>
+                <p class="book-urdu" dir="rtl" lang="ur"><bdi dir="rtl" lang="ur">اپنے ہی ورثے کے کرایہ دار</bdi></p>
+                <p class="book-desc">
+                  Published Urdu literary non-fiction on cultural heritage, memory, and human dignity in the age of algorithms.
+                </p>
+              </div>
+              <div class="book-card">
+                <div class="book-meta-row">
+                  <span class="book-status">Finalized Manuscript</span>
+                  <span class="book-cap">Personal Capacity</span>
+                </div>
+                <h4>Ret, Pattan aur Pani</h4>
+                <p class="book-urdu" dir="rtl" lang="ur"><bdi dir="rtl" lang="ur">ریت، پتن اور پانی</bdi></p>
+                <p class="book-desc">
+                  Finalized Urdu literary non-fiction manuscript exploring the history, river crossings, and ecological memory of the lower Sutlej.
+                </p>
+              </div>
+              <div class="book-card">
+                <div class="book-meta-row">
+                  <span class="book-status">English Manuscript</span>
+                  <span class="book-cap">Personal Capacity</span>
+                </div>
+                <h4>Sand, Ferries, and a Vanished River</h4>
+                <p class="book-desc">
+                  English non-fiction manuscript on the Sutlej/Indus river corridor, riverine communities, and hydrological transformation.
+                </p>
+              </div>
+            </div>
           </article>
 
           <!-- Curated Press, Media & Bilingual Outreach Gallery -->
@@ -1063,7 +1137,7 @@
             <div class="bilingual-note">
               <h4>Bilingual Science &amp; Cultural Outreach (English &amp; Urdu)</h4>
               <p>
-                Aligned with voluntary technical service as <strong>Member, IUCN CEC, CAC and WCPA (2026–2029)</strong>, public writing spans English dailies (<em>Minute Mirror</em>, <em>Dawn</em>, <em>Business Recorder</em>, <em>Daily The Climax</em>), online Urdu essays—including <a href="https://humsub.com.pk/n/64483/2026/12/16/dr-adnan-ahmad-qazi/" target="_blank" rel="noopener noreferrer"><em>HumSub</em> (16 Dec 2026, “From Lake Valencia to the Sutlej River: When Humans Alter the Course of Water”) ↗</a>—and regional Urdu newspapers, including freshwater food-safety outreach and the published 112-page Urdu non-fiction book <em>Apne Hi Wirse Ke Kirayadar</em> (اپنے ہی ورثے کے کرایہ دار; personal capacity), critically reviewed in <em>Daily Kainat</em>, Bahawalpur (16 Dec 2026, Vol. 81, No. 271) and featured in <em>The Daily Sutlej</em>, Bahawalpur (17 Dec 2026, Vol. 57, No. 286), building on the earlier syndicated column series (<strong>3 installments across 11 print appearances, Nov–Dec 2026</strong>, in 7 Urdu dailies: <em>Roznama Awami Awaz News</em>, <em>Roznama Sada-e-Millat</em>, <em>Daily Rehbar</em>, <em>The Daily Qayadat</em>, <em>Daily Sultan</em>, <em>Daily Ailaan-e-Jang</em>, and <em>Daily Nawabzada</em>). <a href="assets/press/urdu-columns-portfolio-public-2026.pdf" target="_blank" rel="noopener noreferrer"><strong>Download 11-Clipping Portfolio PDF (Public Edition) ↗</strong></a>
+                Aligned with voluntary technical service as <strong>Member, IUCN CEC, CAC and WCPA (2026–2029)</strong>, public writing spans English dailies (<em>Minute Mirror</em>, <em>Dawn</em>, <em>Business Recorder</em>, <em>Daily The Climax</em>), online Urdu essays—including <a href="https://humsub.com.pk/n/64483/2026/12/16/dr-adnan-ahmad-qazi/" target="_blank" rel="noopener noreferrer"><em>HumSub</em> (16 Dec 2026, “From Lake Valencia to the Sutlej River: When Humans Alter the Course of Water”) ↗</a>—and regional Urdu newspapers, including freshwater food-safety outreach and the published 112-page Urdu non-fiction book <em>Apne Hi Wirse Ke Kirayadar</em> (<bdi dir="rtl" lang="ur">اپنے ہی ورثے کے کرایہ دار</bdi>; personal capacity), critically reviewed in <em>Daily Kainat</em>, Bahawalpur (16 Dec 2026, Vol. 81, No. 271) and featured in <em>The Daily Sutlej</em>, Bahawalpur (17 Dec 2026, Vol. 57, No. 286), building on the earlier syndicated column series (<strong>3 installments across 11 print appearances, Nov–Dec 2026</strong>, in 7 Urdu dailies: <em>Roznama Awami Awaz News</em>, <em>Roznama Sada-e-Millat</em>, <em>Daily Rehbar</em>, <em>The Daily Qayadat</em>, <em>Daily Sultan</em>, <em>Daily Ailaan-e-Jang</em>, and <em>Daily Nawabzada</em>). <a href="assets/press/urdu-columns-portfolio-public-2026.pdf" target="_blank" rel="noopener noreferrer"><strong>Download 11-Clipping Portfolio PDF (Public Edition) ↗</strong></a>
               </p>
               <p>
                 Institutional media leadership as Public Relations Officer / Media Coordinator (Nov 2025 – Jul 2026) generated 237+ press clippings across 63 newspapers, alongside three Letters of Appreciation from the Punjab Textbook Board and acknowledgement from Oxford University Press.
@@ -1139,7 +1213,7 @@
               For research partnerships, journal refereeing, doctoral co-supervision, IUCN working-group exchanges, or advisory enquiries, connect via personal email or LinkedIn.
             </p>
             <p class="response-expectation">
-              Enquiries regarding international research collaborations, PhD/MPhil co-supervision, journal peer review, IUCN working-group exchanges, and technical advisory are typically answered within 2–3 working days.
+              All enquiries are typically answered within 2–3 working days.
             </p>
           </div>
           <div class="contact-actions">
@@ -1149,7 +1223,7 @@
             <a href="https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">
               LinkedIn Profile
             </a>
-            <button type="button" class="btn btn-outline-light" id="copy-email-btn">
+            <button type="button" class="btn btn-outline-light" id="copy-email-btn" aria-label="Copy personal email address qadnanahmad@gmail.com">
               Copy Email
             </button>
           </div>
@@ -1200,6 +1274,8 @@
       </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">&#8593;</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adnanahmadqazipk.github.io/sitemap.xml
