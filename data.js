@@ -574,8 +574,8 @@ window.QAZI_DATA = {
       tag: "Science Policy",
       title: "Pakistan's environmental data doesn't need more journals",
       excerpt: "National op-ed proposing three practical regulatory-review mechanisms downstream of public-sector environmental research (personal capacity).",
-      actionLabel: "Read Featured Op-Ed ↓",
-      href: "#featured-minute-mirror"
+      actionLabel: "Read Featured Op-Ed →",
+      href: "writing-media.html#featured-minute-mirror"
     },
     {
       id: "news-patent-1108-2026",
@@ -584,8 +584,8 @@ window.QAZI_DATA = {
       tag: "Patent Pending",
       title: "Provisional Patent 1108/2026: Date-Seed Carbonaceous Feed Additive",
       excerpt: "Personal-capacity provisional patent filing for reducing dietary Pb, Cd, and As bioaccessibility in farmed fish, featured in regional English & Urdu press.",
-      actionLabel: "View Innovation Slides ↓",
-      href: "#press-date-seed"
+      actionLabel: "View Innovation Slides →",
+      href: "service.html#press-date-seed"
     }
   ],
 
@@ -853,5 +853,209 @@ window.QAZI_DATA = {
       urlLabel: "Verify Credential ↗",
       badge: "Verified Credential"
     }
-  ]
+  ],
+
+  /* ========================================================================
+     RESEARCH SUPERVISION & ALUMNI DIRECTORY
+     Strict content integrity:
+     - Only verified scholars documented in repository CV/DOIs are listed.
+     - Set photo: "assets/people/<file>.jpg" and photoConsent: true ONLY when
+       written student permission is on file.
+     - Never label a submitted PhD thesis as an awarded degree.
+     ======================================================================== */
+  supervision: {
+    scholars: [
+      {
+        id: "phd-raheel",
+        group: "phd",
+        cohortTag: "PhD Alumni",
+        name: "Dr S.M.M.U.D. Raheel",
+        initials: "SR",
+        degree: "PhD, Zoology",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Degree Awarded (Dec 2025)",
+        statusType: "awarded",
+        topic: "Microplastic pollution in freshwater fishes at Head Panjnad Barrage, South Punjab",
+        details: "Doctoral research investigating microplastic contamination in commercial freshwater fishes at Head Panjnad Barrage, South Punjab, Pakistan. Degree awarded December 2025; primary research published in Fishes (Q1).",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "Published Paper (Fishes, Q1) ↗", url: "https://doi.org/10.3390/fishes10050198" }
+        ]
+      },
+      {
+        id: "phd-arshad",
+        group: "phd",
+        ongoing: true,
+        cohortTag: "PhD · Thesis Submitted",
+        name: "Muhammad Arshad",
+        initials: "MA",
+        degree: "PhD, Zoology",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Thesis Submitted (Jul 2026)",
+        statusType: "submitted",
+        topic: "Heavy metals and oxidative stress in freshwater fish of South Punjab rivers",
+        details: "Doctoral dissertation examining heavy-metal bioaccumulation and oxidative-stress biomarker responses in freshwater fish across South Punjab river corridors. Thesis submitted July 2026 (evaluation/defence stage; degree not yet awarded).",
+        photo: null,
+        photoConsent: false,
+        links: []
+      },
+      {
+        id: "phd-shakeel",
+        group: "phd",
+        ongoing: true,
+        cohortTag: "PhD · Ongoing",
+        name: "Ramsha Shakeel",
+        initials: "RS",
+        degree: "PhD, Zoology",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "In Progress",
+        statusType: "ongoing",
+        topic: "Curcumin–garlic feed additive for pollution resilience in carp",
+        details: "Ongoing doctoral research developing and evaluating a curcumin–garlic functional aquafeed strategy for mitigating heavy-metal stress and enhancing pollution resilience in farmed carp.",
+        photo: null,
+        photoConsent: false,
+        links: []
+      },
+      {
+        id: "phd-ramzan",
+        group: "phd",
+        ongoing: true,
+        cohortTag: "PhD · Ongoing",
+        name: "Asma Ramzan",
+        initials: "AR",
+        degree: "PhD, Zoology",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "In Progress",
+        statusType: "ongoing",
+        topic: "Multi-compartment contaminant monitoring across the Indus Basin",
+        details: "Ongoing doctoral research investigating multi-compartment contaminant distribution across water, sediment, and freshwater fish matrices in the Indus Basin barrage corridor.",
+        photo: null,
+        photoConsent: false,
+        links: []
+      },
+      {
+        id: "mphil-sehr",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Archived Dataset",
+        name: "Sehr (Full name pending record verification)",
+        initials: "S",
+        degree: "MPhil Research (Indus Basin Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Dataset Archived (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Four-barrage heavy-metal sediment enrichment, tissue bioaccumulation, and BAFs in Cirrhinus mrigala & Wallago attu",
+        details: "Supervised Indus Basin multi-barrage field study spanning Head Islam, Head Sulemanki, Head Panjnad, and Taunsa Barrage, yielding three permanent CC BY 4.0 datasets archived on PANGAEA.",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "PANGAEA Tissue Metals ↗", url: "https://doi.org/10.1594/PANGAEA.997463" },
+          { label: "PANGAEA Sediment Indices ↗", url: "https://doi.org/10.1594/PANGAEA.997450" },
+          { label: "PANGAEA BAF Ratios ↗", url: "https://doi.org/10.1594/PANGAEA.997465" }
+        ]
+      },
+      {
+        id: "mphil-majeed",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Archived Dataset",
+        name: "Majeed (Full name pending record verification)",
+        initials: "M",
+        degree: "MPhil Research (Head Panjnad Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Dataset Archived (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Seasonal heavy-metal bioaccumulation and biometrics in Labeo rohita & Cirrhinus mrigala, Head Panjnad",
+        details: "Supervised multi-season heavy-metal bioaccumulation and biometric field study at Head Panjnad Barrage, archived as a three-record PANGAEA data bundle under CC BY 4.0.",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "PANGAEA Seasonal Bundle ↗", url: "https://doi.org/10.1594/PANGAEA.995293" },
+          { label: "PANGAEA Biometrics ↗", url: "https://doi.org/10.1594/PANGAEA.995396" }
+        ]
+      },
+      {
+        id: "mphil-bibi",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Archived Dataset",
+        name: "Bibi (Full name pending record verification)",
+        initials: "B",
+        degree: "MPhil Research (Head Panjnad Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Dataset Archived (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Microplastics & ATR-FTIR polymer characterisation in Wallago attu, surface water, and sediment, Head Panjnad",
+        details: "Supervised multi-matrix microplastic and ATR-FTIR polymer study at Head Panjnad Barrage, published as a five-DOI open data collection on PANGAEA.",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "PANGAEA Microplastics Bundle ↗", url: "https://doi.org/10.1594/PANGAEA.995243" },
+          { label: "PANGAEA FTIR Polymers ↗", url: "https://doi.org/10.1594/PANGAEA.995257" }
+        ]
+      },
+      {
+        id: "mphil-malik",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Archived Dataset",
+        name: "Malik (Full name pending record verification)",
+        initials: "MK",
+        degree: "MPhil Research (Head Islam Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Dataset Archived (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Heavy metals, water quality, and human health risk in Sperata seenghala, Head Islam, Sutlej River",
+        details: "Supervised Sutlej River heavy-metal and dietary health-risk field study at Head Islam Barrage, archived openly on Zenodo under CC BY 4.0.",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "Zenodo Dataset ↗", url: "https://doi.org/10.5281/zenodo.20009805" }
+        ]
+      },
+      {
+        id: "mphil-qadeer",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Archived Dataset",
+        name: "Qadeer (Full name pending record verification)",
+        initials: "Q",
+        degree: "MPhil Research (Head Panjnad Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Dataset Archived (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Microplastics in surface water, sediment, and Cirrhinus mrigala at Head Panjnad",
+        details: "Supervised Head Panjnad microplastics study across water, riverbed sediment, and benthic carp (Cirrhinus mrigala), with summary statistics archived on Zenodo.",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "Zenodo Summary Dataset ↗", url: "https://doi.org/10.5281/zenodo.19999967" }
+        ]
+      },
+      {
+        id: "mphil-moeen",
+        group: "mphil-alumni",
+        cohortTag: "MPhil · Preprint Output",
+        name: "S.M. Moeen",
+        initials: "SM",
+        degree: "MPhil Research (Taunsa Barrage Cohort)",
+        role: "Principal Supervisor",
+        institution: "CUVAS, Bahawalpur",
+        status: "Preprint Posted (2026) · Degree date pending verification",
+        statusType: "archived",
+        topic: "Tissue-specific microplastic burden, concentration, and size distribution in Labeo rohita, Taunsa Barrage",
+        details: "Supervised field study investigating tissue-specific microplastic accumulation in Labeo rohita at Taunsa Barrage Ramsar wetland, posted as a Research Square preprint (manuscript under consideration at Journal of Applied Toxicology).",
+        photo: null,
+        photoConsent: false,
+        links: [
+          { label: "Research Square Preprint ↗", url: "https://doi.org/10.21203/rs.3.rs-10975804/v1" }
+        ]
+      }
+    ]
+  }
 };

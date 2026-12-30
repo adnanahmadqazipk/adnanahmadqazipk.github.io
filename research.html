@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research & Indus Basin Map — Dr Adnan Ahmad Qazi</title>
+  <meta name="description" content="Aquatic ecotoxicology, heavy-metal bioaccumulation, freshwater microplastics, interactive Indus Basin 4-barrage research map (Head Islam, Head Sulemanki, Head Panjnad, Taunsa Barrage), and research grants.">
+  <meta name="author" content="Dr Adnan Ahmad Qazi">
+  <link rel="canonical" href="https://adnanahmadqazipk.github.io/research.html">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr Adnan Ahmad Qazi — Personal Academic Portfolio">
+  <meta property="og:url" content="https://adnanahmadqazipk.github.io/research.html">
+  <meta property="og:title" content="Research & Indus Basin Map — Dr Adnan Ahmad Qazi">
+  <meta property="og:description" content="Aquatic ecotoxicology, heavy-metal bioaccumulation, freshwater microplastics, interactive Indus Basin 4-barrage research map (Head Islam, Head Sulemanki, Head Panjnad, Taunsa Barrage), and research grants.">
+  <meta property="og:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-portrait-editorial.jpg">
+  <meta property="og:image:alt" content="Dr Adnan Ahmad Qazi — Aquatic Ecotoxicologist">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research & Indus Basin Map — Dr Adnan Ahmad Qazi">
+  <meta name="twitter:description" content="Aquatic ecotoxicology, heavy-metal bioaccumulation, freshwater microplastics, interactive Indus Basin 4-barrage research map (Head Islam, Head Sulemanki, Head Panjnad, Taunsa Barrage), and research grants.">
+  <meta name="twitter:image" content="https://adnanahmadqazipk.github.io/assets/images/dr-adnan-qazi-portrait-editorial.jpg">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-sidebar">
+  <div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <aside class="site-sidebar" id="site-sidebar" aria-label="Site Navigation">
+    <div class="sidebar-brand">
+      <a href="index.html" class="brand" aria-label="Dr Adnan Ahmad Qazi Home">
+        <span class="brand-mark" aria-hidden="true">AQ</span>
+        <span class="brand-text">
+          <span class="brand-name">Dr Adnan Ahmad Qazi</span>
+          <span class="brand-sub">Aquatic Ecotoxicology</span>
+        </span>
+      </a>
+      <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <nav class="sidebar-nav-scroll" aria-label="Primary Sidebar Navigation">
+      <ul class="sidebar-menu">
+        <li>
+          <a href="index.html" class="sidebar-link">Home</a>
+        </li>
+
+        <li>
+          <a href="about.html" class="sidebar-link">About</a>
+        </li>
+
+        <li class="sidebar-group is-open">
+          <div class="sidebar-group-row">
+            <a href="research.html" class="sidebar-link is-current" aria-current="page">Research</a>
+            <button type="button" class="sidebar-group-toggle" aria-expanded="true" aria-label="Toggle Research subpages">&#9662;</button>
+          </div>
+          <ul class="sidebar-sublist">
+            <li><a href="research.html#research-themes" class="sidebar-sublink">Research Themes</a></li>
+            <li><a href="research.html#map-section" class="sidebar-sublink">Indus Basin Research Map</a></li>
+            <li><a href="research.html#grants" class="sidebar-sublink">Projects &amp; Grants</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="publications.html" class="sidebar-link">Publications</a>
+        </li>
+
+        <li class="sidebar-group">
+          <div class="sidebar-group-row">
+            <a href="open-science.html" class="sidebar-link">Open Science &amp; Data</a>
+            <button type="button" class="sidebar-group-toggle" aria-expanded="false" aria-label="Toggle Open Science subpages">&#9662;</button>
+          </div>
+          <ul class="sidebar-sublist">
+            <li><a href="open-science.html?q=PANGAEA" class="sidebar-sublink">PANGAEA Datasets</a></li>
+            <li><a href="open-science.html?q=Zenodo" class="sidebar-sublink">Zenodo Archive</a></li>
+            <li><a href="open-science.html?filter=code" class="sidebar-sublink">Research Code</a></li>
+          </ul>
+        </li>
+
+        <li class="sidebar-group">
+          <div class="sidebar-group-row">
+            <a href="teaching.html" class="sidebar-link">Teaching &amp; Supervision</a>
+            <button type="button" class="sidebar-group-toggle" aria-expanded="false" aria-label="Toggle Teaching and Supervision subpages">&#9662;</button>
+          </div>
+          <ul class="sidebar-sublist">
+            <li><a href="teaching.html" class="sidebar-sublink">Teaching Resources</a></li>
+            <li><a href="supervision.html#phd-scholars" class="sidebar-sublink">PhD Scholars</a></li>
+            <li><a href="supervision.html#mphil-alumni" class="sidebar-sublink">MPhil Alumni</a></li>
+            <li><a href="supervision.html#supervision-roles" class="sidebar-sublink">Research Supervision Record</a></li>
+          </ul>
+        </li>
+
+        <li class="sidebar-group">
+          <div class="sidebar-group-row">
+            <a href="writing-media.html" class="sidebar-link">Books, Writing &amp; Media</a>
+            <button type="button" class="sidebar-group-toggle" aria-expanded="false" aria-label="Toggle Books, Writing and Media subpages">&#9662;</button>
+          </div>
+          <ul class="sidebar-sublist">
+            <li><a href="writing-media.html#books-public-writing" class="sidebar-sublink">Urdu Books</a></li>
+            <li><a href="writing-media.html#english-book-project" class="sidebar-sublink">English Books</a></li>
+            <li><a href="writing-media.html?press=urdu#press-gallery" class="sidebar-sublink">Urdu Columns</a></li>
+            <li><a href="writing-media.html?press=english#press-gallery" class="sidebar-sublink">English Articles</a></li>
+            <li><a href="writing-media.html#press-gallery" class="sidebar-sublink">Press Gallery</a></li>
+          </ul>
+        </li>
+
+        <li class="sidebar-group">
+          <div class="sidebar-group-row">
+            <a href="service.html" class="sidebar-link">Service &amp; Impact</a>
+            <button type="button" class="sidebar-group-toggle" aria-expanded="false" aria-label="Toggle Professional Service subpages">&#9662;</button>
+          </div>
+          <ul class="sidebar-sublist">
+            <li><a href="service.html#iucn-service" class="sidebar-sublink">IUCN Memberships</a></li>
+            <li><a href="service.html#editorial-service" class="sidebar-sublink">Research &amp; Institutional Dev.</a></li>
+            <li><a href="service.html#development-schemes" class="sidebar-sublink">PC-I &amp; Development Schemes</a></li>
+            <li><a href="service.html#policy-science-comm" class="sidebar-sublink">Policy Papers</a></li>
+            <li><a href="service.html#intellectual-property" class="sidebar-sublink">Intellectual Property</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="contact.html" class="sidebar-link">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="assets/CV_Dr_Adnan_Ahmad_Qazi_Public.pdf" class="btn btn-primary sidebar-cv-btn" download>
+        Download Public CV (PDF)
+      </a>
+      <div class="sidebar-meta-links">
+        <a href="https://orcid.org/0000-0002-8446-8342" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=59158123200" target="_blank" rel="noopener noreferrer">Scopus</a>
+        <a href="https://scholar.google.com/citations?user=4jcOR6EAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="https://github.com/adnanahmadqazipk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </aside>
+
+    <div class="app-main">
+    <header class="mobile-topbar">
+      <a href="index.html" class="mobile-topbar-brand" aria-label="Dr Adnan Ahmad Qazi Home">
+        <span class="brand-mark" aria-hidden="true">AQ</span>
+        <span class="brand-text">
+          <span class="brand-name">Dr Adnan Ahmad Qazi</span>
+          <span class="brand-sub">Aquatic Ecotoxicology</span>
+        </span>
+      </a>
+      <button type="button" class="mobile-hamburger" id="sidebar-open-btn" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open navigation menu">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+    </header>
+    <div class="top-progress-track" aria-hidden="true"><div class="scroll-progress" id="scroll-progress"></div></div>
+
+      <main id="top">
+    <section class="page-hero" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="page-breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Research</span></div>
+        <h1 id="research-heading">Research &amp; Indus Basin Field Observatory</h1>
+        <p class="page-hero-lead">
+          Field and analytical ecotoxicology across four Punjab barrage nodes—Head Islam, Head Sulemanki, Head Panjnad, and Taunsa Barrage—paired with reproducible environmental modelling and open data.
+        </p>
+      </div>
+    </section>
+
+    <!-- Core Research Themes -->
+    <section class="section" id="research-themes" aria-labelledby="themes-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Core Programme</div>
+          <h2 id="themes-heading">Research Themes</h2>
+        </div>
+
+        <div class="pillars-grid pillars-grid--2">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-kicker">01 · Aquatic Ecotoxicology</div>
+              <h3>Oxidative-Stress &amp; Sub-Lethal Biomarkers</h3>
+              <p>
+                Linking water and tissue contaminant burdens to enzymatic and biochemical stress markers (SOD, CAT, MDA, GSH), genotoxicity (micronucleus and comet assays), and tissue histopathology in freshwater fishes.
+              </p>
+            </div>
+            <a href="https://doi.org/10.1002/jat.70467" class="text-arrow-link" target="_blank" rel="noopener noreferrer">Read 2026 Wiley review ↗</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-kicker">02 · Heavy-Metal Bioaccumulation</div>
+              <h3>Multi-Barrage Metal Monitoring &amp; Dietary Risk</h3>
+              <p>
+                Multi-season quantification of toxic and trace elements across surface water, riverbed sediments, liver, and dorsal muscle of major carps and apex catfish, evaluating human dietary exposure indices.
+              </p>
+            </div>
+            <a href="open-science.html" class="text-arrow-link">Inspect PANGAEA &amp; Zenodo datasets →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-kicker">03 · Freshwater Microplastics</div>
+              <h3>Polymer Profiling &amp; Co-Contamination</h3>
+              <p>
+                Quantification and ATR-FTIR polymer characterisation of microplastics in surface water, sediments, and fish gastrointestinal tracts at Head Panjnad and Taunsa Barrage Ramsar wetland.
+              </p>
+            </div>
+            <a href="https://doi.org/10.3390/fishes10050198" class="text-arrow-link" target="_blank" rel="noopener noreferrer">Read Q1 Fishes study ↗</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-kicker">04 · Freshwater Ecology &amp; Remediation Realism</div>
+              <h3>Indus–Sutlej Hydrology &amp; Water-Treatment Limits</h3>
+              <p>
+                Critical evaluation of feed mass-balance and dilute-water equilibrium ceilings in adsorptive metal recovery, aquafeed-to-harvest traceability, and barrage wetland monitoring.
+              </p>
+            </div>
+            <a href="https://doi.org/10.5281/zenodo.25408556" class="text-arrow-link" target="_blank" rel="noopener noreferrer">Explore Two-Ceiling Code v1.1 ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Indus Basin Barrage Research Map -->
+    <section class="section section-alt" id="map-section" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Spatial Field Observatory</div>
+          <h2 id="map-heading">Interactive Indus Basin Barrage Research Map</h2>
+          <p>
+            Select any of the four Punjab barrage monitoring nodes—<strong>Head Islam</strong>, <strong>Head Sulemanki</strong>, <strong>Head Panjnad</strong>, or <strong>Taunsa Barrage</strong>—to inspect studied freshwater fish species, sampled matrices, and direct PANGAEA / Zenodo DOI records.
+          </p>
+        </div>
+
+        <div class="barrage-pills" id="barrage-pills" role="tablist" aria-label="Indus Basin Barrage Sites">
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="head-islam">
+            <span>Head Islam</span><span class="pill-river">· Sutlej River</span>
+          </button>
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="head-sulemanki">
+            <span>Head Sulemanki</span><span class="pill-river">· Sutlej River</span>
+          </button>
+          <button type="button" class="barrage-pill is-active" role="tab" aria-selected="true" data-barrage-id="head-panjnad">
+            <span>Head Panjnad</span><span class="pill-river">· Panjnad River</span>
+          </button>
+          <button type="button" class="barrage-pill" role="tab" aria-selected="false" data-barrage-id="taunsa-barrage">
+            <span>Taunsa Barrage</span><span class="pill-river">· Indus River</span>
+          </button>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame">
+            <div class="map-controls-bar" role="group" aria-label="Map layer switcher">
+              <button type="button" class="map-toggle-btn is-active" data-layer="light">OpenStreetMap</button>
+              <button type="button" class="map-toggle-btn" data-layer="satellite">Satellite</button>
+              <button type="button" class="map-toggle-btn" id="reset-map-btn">Reset View</button>
+            </div>
+            <button type="button" class="map-lock-btn" id="map-lock-btn" aria-pressed="false" aria-label="Unlock map panning and zooming" hidden>Tap to unlock map</button>
+            <div id="indus-map" aria-label="Interactive Leaflet map of four Indus Basin barrage research sites in Punjab, Pakistan"></div>
+          </div>
+
+          <aside class="site-dossier" id="site-dossier" aria-live="polite">
+            <div class="dossier-top">
+              <div class="dossier-river">Panjnad Headworks · Five-River Confluence</div>
+              <h3 class="dossier-title">Head Panjnad</h3>
+              <div class="dossier-coords">29°20′47″ N, 71°01′12″ E · Bahawalpur / Muzaffargarh Corridor, South Punjab</div>
+            </div>
+            <p class="dossier-summary">
+              Primary intensive field observatory at the confluence of Punjab's five rivers—hosting multi-season heavy-metal bioaccumulation, ATR-FTIR microplastic polymer profiling, and Q1 peer-reviewed freshwater fish studies.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Grants (Completed vs Submitted/Under Review strictly distinguished) -->
+    <section class="section" id="grants" aria-labelledby="grants-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Funding &amp; Proposals</div>
+          <h2 id="grants-heading">Research Grants &amp; Submitted Proposals</h2>
+          <p>
+            Completed grants are listed separately from competitive proposals submitted in 2026 as Principal Investigator that remain under review (submitted proposals are not awarded funding).
+          </p>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;margin:0 0 12px;">Completed Grants</h3>
+        <div class="acad-table-wrap" style="margin-bottom: 28px;">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Grant</th>
+                <th style="width: 18%;">Amount (PKR)</th>
+                <th style="width: 22%;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pakistan Science Foundation, National Science Talent Farming Scheme, Phases 1 and 2: Research Supervisor (Mentor, Biology); bond completion certificate PSF/STFS/34-II/2016-17</td>
+                <td>PKR 1.0 million</td>
+                <td><span class="status-pill status-pill--completed">Completed 2016–2018</span></td>
+              </tr>
+              <tr>
+                <td>Higher Education Commission, ASIP grant: training in GC-MS, SEM-EDX and IR spectroscopy</td>
+                <td>PKR 0.2 million</td>
+                <td><span class="status-pill status-pill--completed">Completed 2024</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.25rem;margin:0 0 12px;">Submitted in 2026 as Principal Investigator (Under Review — Not Yet Awarded)</h3>
+        <div class="acad-table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Funder &amp; Submitted Project</th>
+                <th style="width: 18%;">Requested Amount</th>
+                <th style="width: 26%;">Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PARB Competitive Grants System 2026 (26-421): climate-resilient functional aquafeed premix for feed-borne heavy-metal risk reduction</td>
+                <td>PKR 19.79 million</td>
+                <td><span class="status-pill status-pill--review">Shortlisted · Defence awaited</span></td>
+              </tr>
+              <tr>
+                <td>APN CAPaBLE 2026 (CBA2026-SP2470-AHMAD): co-designed QA/QC and open-data capacity for freshwater food safety, Indus–Sutlej corridor</td>
+                <td>≈ US$68,000</td>
+                <td><span class="status-pill status-pill--review">Submitted Nov 2026</span></td>
+              </tr>
+              <tr>
+                <td>PSF Collaborative Research Programme, 9th Call (FP-3-2026-2710-OOWY): cadmium substrate-screening protocol for black soldier fly feed protein</td>
+                <td>As per call</td>
+                <td><span class="status-pill status-pill--review">Submitted Nov 2026</span></td>
+              </tr>
+              <tr>
+                <td>PSF National Science Linkages Programme (CP-2-2026-102-8VAT): the Sutlej River as a conduit for microplastics</td>
+                <td>PKR 8.0 million</td>
+                <td><span class="status-pill status-pill--review">Full proposal under review</span></td>
+              </tr>
+              <tr>
+                <td>Punjab HEC R&amp;D Clusters (through ORIC, CUVAS): Punjab Aquatic Food Safety Surveillance and Certification Cluster</td>
+                <td>PKR 8.0 million</td>
+                <td><span class="status-pill status-pill--review">Submitted Aug 2026</span></td>
+              </tr>
+              <tr>
+                <td>PSF Industrial Solution Grant (CP-4-2026-404-SJJE): curcumin–garlic feed additive for carp, with an industrial partner</td>
+                <td>PKR 3.0 million</td>
+                <td><span class="status-pill status-pill--review">Submitted Apr 2026</span></td>
+              </tr>
+              <tr>
+                <td>HEC NRPU 2026–27: short proposal</td>
+                <td>As per call</td>
+                <td><span class="status-pill status-pill--review">Submitted Sep 2026</span></td>
+              </tr>
+              <tr>
+                <td>WWF-Pakistan Small Grants Programme: nature-based antioxidant strategies for pollution-resilient fish</td>
+                <td>—</td>
+                <td><span class="status-pill status-pill--review">Under review</span></td>
+              </tr>
+              <tr>
+                <td>ACIAR Fisheries Research Program: climate-resilient fish-health early-warning system (concept note)</td>
+                <td>—</td>
+                <td><span class="status-pill status-pill--review">Submitted Mar 2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="service-rule-note">Institutional development schemes prepared as Director, Planning and Development at CUVAS are documented on the <a href="service.html#development-schemes">Service &amp; Institutional Development</a> page.</p>
+      </div>
+    </section>
+      </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav-row" aria-label="Site Directory">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="open-science.html">Open Science &amp; Data</a>
+        <a href="supervision.html">Supervision &amp; Alumni</a>
+        <a href="writing-media.html">Books, Writing &amp; Media</a>
+        <a href="service.html">Service &amp; Development</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="contact.html">Contact</a>
+        <a href="public-cv.html">Web CV</a>
+      </nav>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-disclaimer">
+            <strong>Personal Academic Website:</strong> This website is maintained independently by Dr Adnan Ahmad Qazi in a personal academic capacity. Views, open-science materials, and personal-capacity records presented here are his own and do not constitute official statements of Cholistan University of Veterinary and Animal Sciences (CUVAS) or the International Union for Conservation of Nature (IUCN).
+          </p>
+          <div>© 2026 Dr Adnan Ahmad Qazi · Last updated December 2026</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://orcid.org/0000-0002-8446-8342" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59158123200" target="_blank" rel="noopener noreferrer">Scopus</a>
+          <a href="https://scholar.google.com/citations?user=4jcOR6EAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/qazi-adnan-ahmad-b6aab3a6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/adnanahmadqazipk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:qadnanahmad@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">&#8593;</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

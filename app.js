@@ -80,19 +80,67 @@
     document.body.removeChild(ta);
   }
 
-  /* ---------- Mobile Menu ---------- */
+  /* ---------- Persistent Left Sidebar & Mobile Slide-Out Drawer ---------- */
+  const sidebarEl = document.getElementById("site-sidebar");
+  const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+  const sidebarOpenBtn = document.getElementById("sidebar-open-btn");
+  const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
+  const sidebarGroupToggles = Array.from(document.querySelectorAll(".sidebar-group-toggle"));
+
+  function setDrawerOpen(open) {
+    if (!sidebarEl) return;
+    sidebarEl.classList.toggle("is-open", open);
+    if (sidebarBackdrop) sidebarBackdrop.classList.toggle("is-open", open);
+    if (sidebarOpenBtn) sidebarOpenBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open && sidebarCloseBtn) {
+      sidebarCloseBtn.focus();
+    } else if (!open && sidebarOpenBtn && document.activeElement && sidebarEl.contains(document.activeElement)) {
+      sidebarOpenBtn.focus();
+    }
+  }
+
+  if (sidebarOpenBtn) {
+    sidebarOpenBtn.addEventListener("click", () => setDrawerOpen(true));
+  }
+  if (sidebarCloseBtn) {
+    sidebarCloseBtn.addEventListener("click", () => setDrawerOpen(false));
+  }
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => setDrawerOpen(false));
+  }
+  if (sidebarEl) {
+    sidebarEl.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (sidebarEl.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+    });
+  }
+
+  sidebarGroupToggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.closest(".sidebar-group");
+      if (!group) return;
+      const expanded = group.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(expanded));
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebarEl && sidebarEl.classList.contains("is-open")) {
+      setDrawerOpen(false);
+    }
+  });
+
+  /* Legacy top-nav fallback if present */
   const menuBtn = document.getElementById("mobile-menu-btn");
   const primaryNav = document.getElementById("primary-nav");
   if (menuBtn && primaryNav) {
     menuBtn.addEventListener("click", () => {
       const open = primaryNav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    primaryNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        primaryNav.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
     });
   }
 
@@ -292,14 +340,14 @@
     if (filterJumpBtn) {
       filterJumpBtn.addEventListener("click", () => {
         const searchInput = document.getElementById("doi-search");
-        setCategoryFilter("all");
-        if (searchInput) {
+        const section = document.getElementById("open-science");
+        if (searchInput && section) {
+          setCategoryFilter("all");
           searchInput.value = barrage.name;
           renderOpenScience();
-        }
-        const section = document.getElementById("open-science");
-        if (section) {
           section.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.location.href = `open-science.html?site=${encodeURIComponent(barrage.name)}`;
         }
       });
     }
@@ -707,6 +755,15 @@
   });
 
   if (doiSearch) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlQuery = urlParams.get("site") || urlParams.get("q");
+    const urlFilter = urlParams.get("filter");
+    if (urlFilter && ["all", "dataset", "code", "manual", "policy"].includes(urlFilter)) {
+      setCategoryFilter(urlFilter);
+    }
+    if (urlQuery) {
+      doiSearch.value = urlQuery;
+    }
     doiSearch.addEventListener("input", renderOpenScience);
   }
 
@@ -956,6 +1013,18 @@
     });
   });
 
+  if (pressFilterBtns.length > 0) {
+    const urlPressParam = new URLSearchParams(window.location.search).get("press");
+    if (urlPressParam && ["all", "english", "urdu", "patent"].includes(urlPressParam)) {
+      activePressCategory = urlPressParam;
+      pressFilterBtns.forEach((b) => {
+        const match = b.dataset.pressFilter === urlPressParam;
+        b.classList.toggle("is-active", match);
+        b.setAttribute("aria-selected", String(match));
+      });
+    }
+  }
+
   /* Featured Minute Mirror Op-Ed Lightbox Binding */
   const mmThumbBtn = document.getElementById("open-minute-mirror-thumb");
   const mmActionBtn = document.getElementById("open-minute-mirror-btn");
@@ -1143,8 +1212,12 @@
         return;
       }
       if (item.href) {
-        const target = document.querySelector(item.href);
-        if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        if (item.href.startsWith("#")) {
+          const target = document.querySelector(item.href);
+          if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        } else {
+          window.location.href = item.href;
+        }
       }
     }
 
@@ -1260,6 +1333,149 @@
     start();
   }
 
+  /* ========================================================================
+     RESEARCH SUPERVISION & ALUMNI DIRECTORY + PROFILE MODAL
+     ======================================================================== */
+  function initSupervisionDirectory() {
+    const phdGrid = document.getElementById("phd-scholars-grid");
+    const alumniGrid = document.getElementById("mphil-alumni-grid");
+    const ongoingGrid = document.getElementById("ongoing-scholars-grid");
+    const filterBtns = document.querySelectorAll("#supervision-filters .filter-btn");
+    const groups = document.querySelectorAll("[data-supervision-group]");
+    const modal = document.getElementById("scholar-modal");
+    const modalClose = document.getElementById("scholar-modal-close");
+
+    if ((!phdGrid && !alumniGrid && !ongoingGrid) || !DATA.supervision || !Array.isArray(DATA.supervision.scholars)) {
+      return;
+    }
+
+    const scholars = DATA.supervision.scholars;
+
+    function buildScholarCard(s) {
+      const portraitHtml = s.photo && s.photoConsent
+        ? `<img src="${escapeHtml(s.photo)}" alt="Portrait of ${escapeHtml(s.name)}" class="scholar-photo" loading="lazy" decoding="async">`
+        : `<div class="scholar-monogram" aria-hidden="true"><span>${escapeHtml(s.initials)}</span><small>Portrait on permission</small></div>`;
+
+      const statusCls = `scholar-status scholar-status--${escapeHtml(s.statusType || "archived")}`;
+      const primaryLink = Array.isArray(s.links) && s.links.length > 0
+        ? `<a href="${escapeHtml(s.links[0].url)}" class="scholar-ext-link" target="_blank" rel="noopener noreferrer">${escapeHtml(s.links[0].label)}</a>`
+        : "";
+
+      return `
+        <article class="scholar-card" data-scholar-id="${escapeHtml(s.id)}">
+          <div class="scholar-portrait-frame">
+            ${portraitHtml}
+          </div>
+          <div class="scholar-body">
+            <div class="scholar-top-meta">
+              <span class="${statusCls}">${escapeHtml(s.status)}</span>
+            </div>
+            <h3 class="scholar-name">${escapeHtml(s.name)}</h3>
+            <p class="scholar-degree">${escapeHtml(s.degree)} · ${escapeHtml(s.role)}</p>
+            <p class="scholar-inst">${escapeHtml(s.institution)}</p>
+            <p class="scholar-topic">${formatScientific(s.topic)}</p>
+            <div class="scholar-footer">
+              <button type="button" class="scholar-detail-btn" data-open-scholar="${escapeHtml(s.id)}" aria-label="View profile details for ${escapeHtml(s.name)}">
+                Profile Details →
+              </button>
+              ${primaryLink}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    if (phdGrid) {
+      phdGrid.innerHTML = scholars.filter((s) => s.group === "phd").map(buildScholarCard).join("");
+    }
+    if (alumniGrid) {
+      alumniGrid.innerHTML = scholars.filter((s) => s.group === "mphil-alumni").map(buildScholarCard).join("");
+    }
+    if (ongoingGrid) {
+      ongoingGrid.innerHTML = scholars.filter((s) => s.ongoing).map(buildScholarCard).join("");
+    }
+
+    function openScholarModal(s) {
+      if (!modal || !s) return;
+      const mName = document.getElementById("scholar-modal-name");
+      const mMeta = document.getElementById("scholar-modal-meta");
+      const mStatus = document.getElementById("scholar-modal-status");
+      const mRole = document.getElementById("scholar-modal-role");
+      const mInst = document.getElementById("scholar-modal-inst");
+      const mTopic = document.getElementById("scholar-modal-topic");
+      const mDetails = document.getElementById("scholar-modal-details");
+      const mLinks = document.getElementById("scholar-modal-links");
+
+      if (mMeta) mMeta.textContent = `${s.degree} · ${s.cohortTag}`;
+      if (mName) mName.textContent = s.name;
+      if (mStatus) {
+        mStatus.textContent = s.status;
+        mStatus.className = `scholar-status scholar-status--${s.statusType || "archived"}`;
+      }
+      if (mRole) mRole.textContent = s.role;
+      if (mInst) mInst.textContent = s.institution;
+      if (mTopic) mTopic.innerHTML = formatScientific(s.topic);
+      if (mDetails) mDetails.innerHTML = formatScientific(s.details || "");
+      if (mLinks) {
+        if (Array.isArray(s.links) && s.links.length > 0) {
+          mLinks.innerHTML = s.links
+            .map((l) => `<a href="${escapeHtml(l.url)}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+            .join("");
+          mLinks.style.display = "flex";
+        } else {
+          mLinks.innerHTML = "";
+          mLinks.style.display = "none";
+        }
+      }
+
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (modalClose) modalClose.focus();
+    }
+
+    function closeScholarModal() {
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-open-scholar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const match = scholars.find((s) => s.id === btn.dataset.openScholar);
+        if (match) openScholarModal(match);
+      });
+    });
+
+    if (modalClose) modalClose.addEventListener("click", closeScholarModal);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeScholarModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        closeScholarModal();
+      }
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.supFilter;
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        groups.forEach((sec) => {
+          const match = target === "all" || sec.dataset.supervisionGroup === target;
+          sec.hidden = !match;
+        });
+      });
+    });
+  }
+
   /* ---------- Boot ---------- */
   initScrollNavigation();
   initMap();
@@ -1268,4 +1484,5 @@
   renderPressGallery();
   initPressCarousel();
   initLatestNewsBox();
+  initSupervisionDirectory();
 })();
